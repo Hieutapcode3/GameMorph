@@ -1,0 +1,160 @@
+[
+ {
+  "id": "mr-bullet",
+  "url": "https://play.google.com/store/apps/details?id=com.lionstudios.mrbullet&hl=vi",
+  "title": "Mr Bullet - Spy Puzzles",
+  "createdAt": "2026-12-28T05:10:00.000Z",
+  "status": "ready",
+  "note": "",
+  "dna": {
+   "key": "Người chơi ngắm rồi bắn một phát để thấy đạn nảy tường, đồ vật đổ sập dây chuyền trúng mục tiêu, và căng vì số đạn rất ít."
+  },
+  "versions": [
+   {
+    "id": "v1",
+    "title": "Tia Nắng Vỡ",
+    "short": "Giữ, kéo để ngắm",
+    "pitch": "Bắn một viên bi sáng xuyên nhà kính, làm vỡ các bình bóng tối để nắng tràn vào phòng.",
+    "material": "Thủy tinh màu. Vỡ thành mảnh nhọn tam giác, nứt lan từ điểm chạm. Bi nảy sắc, đúng góc, gần như không mất tốc độ. Kính mỏng vỡ ngay, kính dày nứt trước rồi mới vỡ.",
+    "visual": "Tranh kính ghép viền chì đen, nhìn ngang. Nắng chiếu ngược từ phía sau, đổ vệt màu xuống sàn. Mỗi bình vỡ làm căn phòng sáng thêm một nấc.",
+    "palette": [
+     "#1B1740",
+     "#4B3F9E",
+     "#FFC145",
+     "#FF5A7A",
+     "#FFF6E0"
+    ],
+    "howTo": "Giữ và kéo để xoay tia sáng, thả tay để bắn vỡ hết bình tối.",
+    "twist": "Bi đi qua kính màu thì đổi sang màu đó. Bình có màu chỉ vỡ khi bi cùng màu chạm vào, nên phải chọn cả đường đi lẫn màu.",
+    "levels": [
+     "Một bình tối đứng ngay trước đèn, có 5 viên bi, bắn thẳng là vỡ.",
+     "Bình núp sau cột đá, phải cho bi nảy một lần vào tường phải.",
+     "Đèn chùm pha lê treo bằng sợi dây, bắn đứt dây để nó rơi trúng hai bình.",
+     "Bình đỏ chỉ vỡ khi bi bay qua ô kính đỏ trước.",
+     "Tấm kính dày cần chạm hai lần: lần đầu nứt, lần sau mở đường tới bình.",
+     "Hai bình khác màu và một lăng kính tách bi làm đôi, giải được bằng đúng một viên."
+    ],
+    "status": "ready",
+    "control": "Giữ và kéo ở bất kỳ đâu để xoay tia ngắm, thả tay để bắn. Kéo về sát chân đèn thì hủy phát bắn."
+   },
+   {
+    "id": "v2",
+    "title": "Tủ Lạnh Nửa Đêm",
+    "short": "Kéo ná",
+    "pitch": "Kéo ná bắn viên trân châu qua các khối thạch, hất đám mốc bông ra khỏi kệ tủ lạnh.",
+    "material": "Thạch rau câu. Không vỡ mà lõm, rung rồi tách thành cục nhỏ còn nảy tiếp. Trân châu chạm thạch thì bật mạnh hơn lúc đến, chạm kem thì lún và dừng.",
+    "visual": "3D mềm, bóng mượt, trong mờ như kẹo dẻo. Đèn tủ lạnh trắng mát hắt từ trên, ánh sáng xuyên qua thạch. Mặt cắt tủ dọc, mỗi kệ là một tầng.",
+    "palette": [
+     "#DFF6F3",
+     "#FFB3CF",
+     "#5B2A86",
+     "#FF6B35",
+     "#2D1B45"
+    ],
+    "howTo": "Kéo lùi viên trân châu rồi thả, cho nó nảy trên thạch và hất hết mốc bông xuống.",
+    "twist": "Mỗi cú nảy trên thạch làm trân châu nhanh và to hơn, tối đa ba nấc. Đường vòng nhiều nảy lại mạnh hơn đường thẳng.",
+    "levels": [
+     "Một cục mốc bông đứng sát mép kệ, có 5 viên, chạm nhẹ là rơi.",
+     "Mốc ở kệ trên, phải nảy lên từ khối thạch dâu bên dưới.",
+     "Khối thạch lớn đỡ một hộp sữa, bắn tách thạch để hộp đổ vào hai cục mốc.",
+     "Hũ kem hút dính đạn nằm giữa đường, phải bắn vòng qua phía trên.",
+     "Cục mốc nặng chỉ bị hất khi trân châu đã nảy đủ hai lần.",
+     "Ba kệ, ba cục mốc và một ly thạch cao, bắn đúng chỗ thì cả ly nghiêng và quét sạch."
+    ],
+    "status": "ready",
+    "control": "Kéo ná: chạm viên trân châu, kéo lùi để chọn hướng và lực, thả ra để bắn. Đường bay cong hiện bằng chấm tròn."
+   },
+   {
+    "id": "v3",
+    "title": "Rạp Giấy Nhỏ",
+    "short": "Vẽ đường bay",
+    "pitch": "Vẽ đường bay cho máy bay giấy, cắt dây và xô đổ phông màn để hạ lũ quái giấy trên sân khấu.",
+    "material": "Giấy và bìa cứng. Rách theo đường xơ trắng, gập nếp rồi đổ phẳng. Máy bay chạm bìa thì nảy yếu, mất nửa tốc độ, chạm giấy mỏng thì xuyên qua và để lại lỗ.",
+    "visual": "Sân khấu giấy cắt nhiều lớp, thấy rõ vân giấy và mép cắt. Một đèn bàn vàng chiếu từ góc trên trái, bóng đổ dài giữa các lớp. Chuyển động giật nhẹ như phim tĩnh vật.",
+    "palette": [
+     "#F6E7CB",
+     "#8FB8A8",
+     "#C8372D",
+     "#F2A20C",
+     "#3A2A20"
+    ],
+    "howTo": "Vẽ một nét từ mũi máy bay, thả tay để nó bay theo và quật đổ quái giấy.",
+    "twist": "Mực dùng chung cho cả màn thay cho số đạn. Nét càng ngắn càng dư mực và càng nhiều sao, nên hãy để cảnh đổ làm hộ.",
+    "levels": [
+     "Một quái giấy đứng giữa sân khấu, mực rất nhiều, vẽ thẳng là trúng.",
+     "Quái núp sau bức tường bìa, phải vẽ nét cong vòng qua đầu tường.",
+     "Mặt trăng bìa treo bằng chỉ, cắt chỉ để trăng rơi đè hai quái.",
+     "Mực chỉ đủ nửa đường, phải chỉnh hướng cuối nét để máy bay tự lao nốt.",
+     "Dãy cây bìa đứng như domino, xô cây đầu để cây cuối đè quái ở xa.",
+     "Quạt giấy thổi lệch hướng bay, cần một nét ngắn vừa cắt chỉ vừa xô phông màn."
+    ],
+    "status": "ready",
+    "control": "Vẽ một nét liền từ mũi máy bay. Thả tay thì máy bay bay theo nét, hết nét thì lao thẳng theo hướng cuối. Chiều dài nét có hạn theo thanh mực."
+   },
+   {
+    "id": "v4",
+    "title": "Tháp Chuông Đêm",
+    "short": "Chạm canh nhịp",
+    "pitch": "Nòng đồng tự lắc trong ruột đồng hồ, chạm đúng nhịp để bắn bi thép đánh bật lũ rỉ sét.",
+    "material": "Đồng thau và thép. Không vỡ mà văng ốc, bung lò xo và rơi rời từng bộ phận. Bi thép nảy cứng, giữ gần hết tốc độ, tóe tia lửa và làm bánh răng quay.",
+    "visual": "Bóng đen cơ khí trên nền xanh lục thẫm, viền kim loại bắt ánh trăng. Nguồn sáng ấm duy nhất là tia lửa và lò than nhỏ. Khung hình là mặt cắt tháp đồng hồ.",
+    "palette": [
+     "#0C1F1E",
+     "#2F5D50",
+     "#D99A3D",
+     "#FF6A1A",
+     "#F3EAD3"
+    ],
+    "howTo": "Nhìn nòng lắc qua lại, chạm màn hình đúng lúc để bắn bi trúng cục rỉ.",
+    "twist": "Mỗi phát trúng bánh răng làm cả tháp quay sang một nấc: tường, cửa và vật treo đổi chỗ. Phát trước dọn đường cho phát sau.",
+    "levels": [
+     "Nòng lắc rất chậm trước một cục rỉ to, có 6 viên bi.",
+     "Cục rỉ núp sau trụ, chờ nòng chỉ vào tấm đồng để bi nảy tới.",
+     "Quả chuông treo bằng chốt, bắn bật chốt để chuông rơi úp hai cục rỉ.",
+     "Trúng bánh răng thì cửa sắt mở, phát thứ hai mới lọt vào trong.",
+     "Quả lắc đi ngang che mục tiêu, phải canh cả nòng lẫn quả lắc.",
+     "Một viên bi quay ba bánh răng, thả tạ, rung chuông lớn và rũ sạch mọi cục rỉ."
+    ],
+    "status": "ready",
+    "control": "Một chạm canh nhịp. Nòng tự lắc qua lại đều đặn, chạm bất kỳ đâu để bắn theo hướng lúc đó."
+   },
+   {
+    "id": "v5",
+    "title": "Xưởng Gỗ Lăn Bi",
+    "short": "Xoay thanh chắn",
+    "pitch": "Xoay các thanh chắn gỗ trên mặt bàn, rồi búng một viên bi để hất hết lính ky xuống mép bàn.",
+    "material": "Gỗ mộc. Không vỡ vụn mà đổ, lăn, bung khớp và tách theo thớ. Bi gỗ nảy đầm, mỗi lần nảy mất khoảng một phần năm tốc độ rồi lăn chậm lại.",
+    "visual": "Nhìn thẳng từ trên xuống bàn thợ mộc. Nắng sáng ban ngày qua cửa sổ, bóng đổ ngắn. Gỗ sơn màu tươi kiểu đồ chơi trẻ em, vân gỗ rõ, có mùn cưa bay.",
+    "palette": [
+     "#F3C98B",
+     "#A8693A",
+     "#1F7FBF",
+     "#E4402F",
+     "#3B2314"
+    ],
+    "howTo": "Chạm các thanh gỗ để xoay hướng nảy, rồi chạm nút búng cho bi hất hết ky khỏi bàn.",
+    "twist": "Ky đổ không biến mất mà lăn tiếp và hất được ky khác. Bi mất đà dần, nên phải xếp đường nảy ngắn và để ky tự hất nhau.",
+    "levels": [
+     "Một thanh chắn đã xoay gần đúng, chạm một lần là bi trúng ky, được búng 5 lần.",
+     "Hai thanh chắn liên tiếp dẫn bi vòng qua hộp dụng cụ.",
+     "Ba ky đứng thành hàng, trúng ky đầu thì nó lăn hất hai ky sau.",
+     "Chồng khối gỗ đứng cạnh ky, bi rút khối dưới để cả chồng đổ ngang bàn.",
+     "Vệt mùn cưa làm bi chậm hẳn, phải chọn đường ít nảy hơn.",
+     "Năm thanh chắn và một bập bênh phóng bi thứ hai, dọn sạch bàn trong một lần búng."
+    ],
+    "status": "ready",
+    "control": "Chạm từng thanh chắn để xoay 45 độ, xếp xong thì chạm nút búng. Hướng búng cố định, vạch phấn chỉ hiện tới lần nảy thứ hai."
+   }
+  ],
+  "meta": {
+   "stage": "prototype",
+   "genre": "Giải đố",
+   "tags": [
+    "vật lý",
+    "ngắm bắn",
+    "nảy tường",
+    "phản ứng dây chuyền"
+   ]
+  }
+ }
+]

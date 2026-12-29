@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GameMorph</title>
+<meta name="claude:search" content="GameMorph: trang cho game designer xem và chơi các bản vibe làm từ game tham khảo. Mỗi game ref là một dự án; mở ra có cột 5 bản, khung điện thoại chơi trực tiếp ở giữa và thông tin vật liệu, cách điều khiển bên phải. Playable mobile web game prototypes, idea portal.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+/* Bộ màu, tỉ lệ và khung thanh bên theo shadcn/ui (dashboard-01, sidebar-08; MIT, github.com/shadcn-ui/ui), viết lại bằng CSS thường.
+   Giao diện chỉ có đen, trắng, xám: màu là của game. */
+:root{color-scheme:light dark;--back:light-dark(#f4f4f4,#0a0a0a);--bg:light-dark(#fff,#151515);--card:light-dark(#fff,#1b1b1b);--ink:light-dark(#0f0f0f,#fafafa);--muted:light-dark(#f4f4f4,#262626);--dim:light-dark(#666,#a3a3a3);--line:light-dark(#e6e6e6,#2b2b2b);--field:light-dark(#d4d4d4,#404040);--hot:light-dark(#171717,#fafafa);--on:light-dark(#fff,#171717);--soft:light-dark(#ececec,#2b2b2b);--ring:light-dark(#0f0f0f2e,#ffffff40);--red:light-dark(#b3261e,#ff9d94);--side:#121212;
+  --r2:8px;--r3:12px;--h:34px;--top:56px;--up:0 1px 2px #0000000d;--lift:0 8px 28px #0000001a;--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(pointer:coarse),(max-width:780px),(max-height:480px){:root{--h:44px}}
+*{box-sizing:border-box;min-width:0}[hidden],claude-share:not(:defined){display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--back);color:var(--ink);font:400 14px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;display:grid;grid-template-columns:256px minmax(0,1fr)}body.mini{grid-template-columns:64px minmax(0,1fr)}
+h1,h2,h3,p,dl,dd,ol{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.015em}b{font-weight:600}a{color:var(--hot);text-decoration:none}a:hover:not(.btn){text-decoration:underline;text-underline-offset:4px}img{display:block;height:auto}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:1px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* Khung: thanh bên nằm trên nền, nội dung là một tấm nổi bo góc và tự cuộn */
+#nav{height:100dvh;padding:14px 10px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;scrollbar-width:none}
+#inset{height:calc(100dvh - 16px);margin:8px 8px 8px 0;background:var(--bg);border-radius:14px;box-shadow:0 0 0 1px var(--line),var(--up);overflow-y:auto;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:5;flex:none;height:var(--top);padding:0 16px;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+#fold{padding:0;width:var(--h);margin-left:-6px}header hr{width:1px;height:16px;border:0;margin:0 4px 0 -4px;background:var(--line)}
+#crumb{flex:1;display:flex;align-items:center;gap:8px;white-space:nowrap}#crumb:empty{display:none}#crumb a{color:var(--dim)}#crumb a:hover{color:var(--ink)}#crumb>span:not(.chip){font-weight:500;overflow:hidden;text-overflow:ellipsis}#crumb svg{width:14px;height:14px;color:var(--dim)}
+.logo{font-weight:600;font-size:16px;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;margin-bottom:10px}.logo:hover{text-decoration:none}header .logo{display:none}
+.logo i{display:grid;grid-template-columns:8px 8px;gap:3px}.logo i::before,.logo i::after{content:'';height:18px;border-radius:3px;background:var(--ink)}.logo i::after{background:#ff7a45;height:12px;align-self:end}
+#new{justify-content:flex-start;padding:0 11px;margin-bottom:12px;min-height:38px}
+.links{display:grid;gap:2px}.links a{display:flex;align-items:center;gap:10px;padding:0 11px;min-height:36px;border-radius:var(--r2);color:var(--dim);font-weight:500;white-space:nowrap;transition:background .15s,color .15s}
+.links a:hover{color:var(--ink);background:var(--soft);text-decoration:none}.links a[aria-current]{color:var(--ink);background:var(--soft)}
+.links small{margin-left:auto;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+#tree h2{font-size:12.5px;font-weight:500;letter-spacing:0;color:var(--dim);padding:20px 11px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tree .btn{width:100%;margin-top:6px;background:none;box-shadow:none}#tree .btn:hover{background:var(--soft)}
+.mini #nav{padding-inline:10px}.mini #nav :is(.logo span,.links span,.lb,small,.ver>span,#tree h2){display:none}.mini #nav .logo{padding:0;justify-content:center}.mini #nav :is(#new,.links a){padding:0;justify-content:center}.mini #nav .ver{grid-template-columns:36px;padding:4px;justify-content:center}.mini #tree{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.mini #tree .btn{padding:0}
+.find{flex:0 1 300px;position:relative}.find input{width:100%;padding:0 12px 0 34px;box-shadow:none;background:var(--muted);border-color:transparent}.find svg{position:absolute;left:11px;top:calc(50% - 8px);pointer-events:none;color:var(--dim)}claude-share{margin-left:auto}
+main{width:100%;max-width:1440px;margin:0 auto;padding:32px 32px 48px;flex:1}main:has(#proj){max-width:none;padding:0}
+.dim{color:var(--dim)}.err{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:var(--h);padding:0 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;box-shadow:var(--up);transition:background .15s,border-color .15s,color .15s,transform .1s}
+.btn:hover{background:var(--muted)}.btn:active{transform:translateY(1px)}
+.btn.go{background:var(--hot);border-color:var(--hot);color:var(--on)}.btn.go:hover{background:color-mix(in srgb,var(--hot) 88%,var(--ink))}.btn:disabled{opacity:.5;pointer-events:none}
+.btn.quiet{border-color:transparent;background:none;box-shadow:none}.btn.quiet:hover{background:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:2px 10px 2px 8px;font-size:12.5px;font-weight:500;line-height:1.5;white-space:nowrap;background:var(--card);color:var(--ink);--dot:#22a35a}
+.chip::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--dot);flex:none}
+.chip.wait{--dot:#e59a00}.chip.bad{--dot:#e0463a;color:var(--red)}
+.s-idea{--dot:#e59a00}.s-prototype{--dot:#7c5cf0}.s-testing{--dot:#2f8fe0}.s-production{--dot:#22a35a}.s-archived{--dot:#8f8f99}
+.on svg{fill:#f5a800;stroke:#d08a00}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap}h1{font-size:30px;line-height:1.2;letter-spacing:-.03em}.head h1+p{margin-top:4px}
+.seg{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--muted);border-radius:10px;padding:3px;width:max-content;max-width:100%;margin-top:18px}
+.seg button{flex:none;border:0;border-radius:7px;background:none;min-height:calc(var(--h) - 6px);padding:0 12px;font-size:14px;font-weight:500;color:var(--dim);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{color:var(--ink);background:light-dark(#fff,#3a3a3e);box-shadow:0 1px 3px #0000001f}.seg button:focus-visible{outline-offset:-3px}
+.seg small{font-size:12px;margin-left:6px;font-weight:400;color:var(--dim);font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 20px}.seg.right{margin:0}.filters .seg{margin:0 auto 0 0}.seg.right button{display:flex;align-items:center;gap:7px}
+:where(input:not([type=radio],[type=checkbox])),textarea,select{border:1px solid var(--field);border-radius:var(--r2);background:light-dark(#fff,#1c1c1e);color:var(--ink);padding:0 12px;min-height:var(--h);font:inherit;font-size:14px;box-shadow:var(--up);transition:border-color .15s,box-shadow .15s}
+textarea{padding:9px 12px;width:100%;resize:vertical;min-height:90px}::placeholder{color:var(--dim);opacity:1}
+:is(input:not([type=radio],[type=checkbox],[type=range]),textarea,select):focus-visible{outline:0;border-color:var(--hot);box-shadow:0 0 0 3px var(--ring)}
+select{appearance:none;padding-right:32px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+@media(pointer:coarse){:where(input,textarea,select){font-size:16px!important}}
+.empty{padding:64px 20px;text-align:center;border:1px dashed var(--field);border-radius:var(--r3);color:var(--dim)}.empty svg{width:28px;height:28px;margin-bottom:10px}.empty b{display:block;color:var(--ink);font-size:16px}
+
+.shows{display:grid;gap:20px}
+.show{position:relative;display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:28px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s,box-shadow .2s}.show:hover{border-color:var(--field);box-shadow:var(--lift)}
+.show .body{padding:4px 0 0 4px;gap:12px;grid-template-rows:auto auto auto auto 1fr}.show h2{font-size:22px;line-height:1.25;letter-spacing:-.025em}.show h2 a{color:var(--ink)}.show h2 a::after{content:'';position:absolute;inset:0;border-radius:18px}.show .clamp{-webkit-line-clamp:4}.show .end{align-self:end}
+.posters{position:relative;z-index:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;max-width:1040px}.posters:empty{display:none}.posters a{color:var(--ink);font-size:13px;font-weight:500;display:grid;gap:8px;align-content:start}.posters a:hover{text-decoration:none}.posters span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.posters img,.posters i{width:100%;aspect-ratio:9/15;object-fit:cover;border-radius:12px;background:var(--muted);transition:translate .3s var(--ease),box-shadow .3s}.posters a:is(:hover,:focus-visible) img{translate:0 -4px;box-shadow:0 12px 24px #0000002e}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.idea{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--up);transition:border-color .2s,box-shadow .2s}.idea:not(.thought):hover{border-color:var(--field);box-shadow:var(--lift)}
+.idea h2,.idea h3{font-size:16px;line-height:1.35}.idea h2 a,.idea h3 a,td a{color:var(--ink)}.idea h2 a::after,.idea h3 a::after{content:'';position:absolute;inset:0;border-radius:var(--r3)}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);height:150px;overflow:hidden;background:var(--muted)}.strip i{height:100%}.strip img{width:100%;height:150px;object-fit:cover;object-position:50% 60%;transition:transform .5s var(--ease)}.idea:hover .strip img{transform:scale(1.05)}
+.body{padding:14px 16px 16px;display:grid;gap:9px;flex:1;align-content:start}
+.row{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}.between{justify-content:space-between}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.small{font-size:13.5px}.tag{font-size:12.5px;line-height:1.5;padding:2px 8px;border-radius:6px;background:var(--muted);color:light-dark(#3f3f46,#d4d4d8)}
+.star{position:relative;z-index:1;width:44px;height:44px;border:0;border-radius:var(--r2);background:none;display:grid;place-items:center;cursor:pointer;color:var(--dim);margin:-10px -12px -10px 0;transition:color .15s,transform .1s}.star:hover{color:var(--ink)}.star:active{transform:scale(.85)}.star svg{width:18px;height:18px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;font-size:14px}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}th{font-size:13px;font-weight:500;color:var(--dim)}tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,var(--muted) 55%,transparent)}td img{width:34px;height:46px;object-fit:cover;border-radius:6px}td .star{margin:0}
+.board{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:12px;overflow-x:auto;margin-top:20px;padding-bottom:10px}
+.col{background:light-dark(#f7f7f8,#121212);border:1px solid var(--line);border-radius:var(--r3);padding:10px;min-height:320px;display:grid;gap:10px;align-content:start;transition:background .15s,border-color .15s}.col.over{border-color:var(--hot);background:var(--soft)}.col h2{font-size:14px;display:flex;justify-content:space-between;padding:4px 4px 0;letter-spacing:0}
+.col .idea{border-radius:10px;cursor:grab}.col .body{padding:12px}.col .strip,.col .strip img{height:84px}.col select{position:relative;z-index:1;width:100%}
+dialog{border:1px solid var(--line);border-radius:var(--r3);padding:24px;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #00000040;opacity:0;transform:translateY(8px) scale(.97);transition:opacity .18s,transform .18s var(--ease),overlay .18s allow-discrete,display .18s allow-discrete}
+dialog[open]{opacity:1;transform:none}dialog::backdrop{background:#0009;opacity:0;transition:opacity .18s,overlay .18s allow-discrete,display .18s allow-discrete}dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]{opacity:0;transform:translateY(8px) scale(.97)}dialog[open]::backdrop{opacity:0}}
+h3+.small{margin-top:2px}.way{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.way div{flex:1}.way h3{font-size:14.5px}.way .btn{flex:none;min-width:92px}
+#qr-out:not(:empty){border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}.copy{display:flex;gap:8px;align-items:center}.copy code{flex:1;font-size:13px;overflow-wrap:anywhere;background:var(--muted);border-radius:var(--r2);padding:8px 10px;user-select:all}
+.note{border:1px solid var(--line);border-radius:var(--r2);background:var(--muted);padding:12px 14px;margin:14px 0;font-size:14px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px;max-width:460px}.picks figure{margin:0;display:grid;gap:8px}.picks img{width:100%;height:170px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:repeating-conic-gradient(var(--muted) 0 25%,var(--card) 0 50%) 0 0/20px 20px}
+#mix,#qr{width:min(460px,calc(100vw - 24px))}dialog #url{width:100%;margin:6px 0 22px}dialog h2{font-size:18px;margin-bottom:12px}dialog h3{font-size:16px}
+fieldset{border:0;padding:0;margin:18px 0 0}legend{font-size:14px;font-weight:500;padding:0;margin-bottom:8px}.pick{position:relative;display:inline-flex}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.pick span{display:flex;align-items:center;min-height:var(--h);padding:0 13px;border:1px solid var(--line);border-radius:var(--r2);font-size:14px;font-weight:500;transition:background .15s,border-color .15s,color .15s}.pick:hover span{background:var(--muted)}.pick input:checked+span{background:var(--soft);border-color:var(--hot);color:var(--hot)}.pick input:focus-visible+span{box-shadow:0 0 0 3px var(--ring)}
+.foot{position:sticky;bottom:-24px;z-index:1;background:var(--card);margin:22px -24px -24px;padding:12px 24px 16px;border-top:1px solid var(--line)}.foot .row{justify-content:end;margin-top:8px}
+
+#proj{display:grid;grid-template-columns:minmax(0,1fr) 408px;height:calc(100dvh - 17px - var(--top))}
+#side{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#side>:not(h1){display:none}
+.ver{display:grid;grid-template-columns:36px 1fr;gap:0 11px;align-items:center;padding:5px 8px;border-radius:10px;color:var(--ink);margin-top:2px;transition:background .15s}
+.ver:hover{background:var(--soft);text-decoration:none}.ver[aria-current]{background:var(--bg);box-shadow:0 0 0 1px var(--line),var(--up)}
+.ver img,.ver i{width:36px;height:48px;border-radius:7px;object-fit:cover;background:var(--soft)}
+.ver b{display:block;font-weight:500;line-height:1.35}.ver span span{font-size:12.5px;color:var(--dim);display:block;line-height:1.35}.ver :is(b,span span){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Sân khấu: nền là chính ảnh của game làm nhòe, nên mỗi bản có một không khí riêng */
+#stage{position:relative;container-type:size;overflow:hidden;background:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#stage::before{content:'';position:absolute;inset:-80px;background:var(--shot,none) 50% 40%/cover;filter:blur(56px) saturate(1.2);opacity:.5}#stage>*{position:relative}
+#phone{flex:none;--r:.5625;height:min(100cqh - 100px,(100cqw - 48px)/var(--r),860px);aspect-ratio:var(--r);border:7px solid var(--side);border-radius:34px;overflow:hidden;background:var(--b,var(--side));color:#fff;box-shadow:0 0 0 1px #ffffff2e,0 24px 60px #0000004d}
+#phone iframe{width:100%;height:100%;border:0;display:block;transform-origin:0 0}
+#phone:fullscreen{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0}
+.busy{height:100%;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;font-weight:500}
+.pal{display:flex;gap:6px}.pal i{width:22px;height:22px;border-radius:50%;border:1px solid #fff6}
+.run .pal i{animation:hop 1.1s infinite}.run .pal i:nth-child(2){animation-delay:.1s}.run .pal i:nth-child(3){animation-delay:.2s}.run .pal i:nth-child(4){animation-delay:.3s}.run .pal i:nth-child(5){animation-delay:.4s}@keyframes hop{30%{transform:translateY(-9px)}60%{transform:none}}
+.tools{display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px;background:var(--bg);box-shadow:0 0 0 1px var(--line),var(--lift)}.tools label{display:flex}.tools :is(.btn,select){border-color:transparent;background-color:transparent;box-shadow:none}.tools :is(.btn,select):hover{background-color:var(--muted)}
+#info{border-left:1px solid var(--line);border-bottom-right-radius:14px;padding:0 20px 24px;overflow-y:auto;display:flex;flex-direction:column;background:var(--bg)}#info>*{flex:none}#info>.btn{align-self:start}#info>:not(.seg):nth-child(-n+2){margin-top:20px}
+.stats{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 4px}.stats .btn[aria-pressed=true]{border-color:var(--ink)}.stat{color:var(--dim)}.dots{display:flex}.dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--bg);margin-left:-7px;box-shadow:0 0 0 1px var(--line)}.dots i:first-child{margin-left:0}
+#info .seg{position:sticky;top:0;z-index:2;margin:0 -20px;padding:0 20px;width:auto;max-width:none;gap:18px;border-radius:0;background:var(--bg);border-bottom:1px solid var(--line)}
+#info .seg button{padding:0;min-height:46px;border-radius:0;background:none;box-shadow:inset 0 0 0 var(--ink)}#info .seg button[aria-selected=true]{box-shadow:inset 0 -2px 0 var(--ink)}#info>h3:first-child{border:0;margin-top:0;padding-top:0}
+#info>#log{flex:1 1 200px;min-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+.msg{max-width:88%;padding:9px 13px;border-radius:14px 14px 14px 4px;background:var(--muted);white-space:pre-wrap;align-self:start}.msg.me{align-self:end;border-radius:14px 14px 4px 14px;background:var(--hot);color:var(--on)}.msg.wait{display:flex;align-items:center;gap:10px}
+.link{display:block;border:0;background:none;color:var(--hot);cursor:pointer;min-height:var(--h);padding:0;font-size:14px;font-weight:500}.link:hover{text-decoration:underline;text-underline-offset:4px}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--hot);animation:spin .9s linear infinite;flex:none}@keyframes spin{to{transform:rotate(1turn)}}
+#talk{position:relative;margin-top:14px}#talk textarea{min-height:84px;resize:none;padding-right:calc(var(--h) + 20px);display:block}#talk .go{position:absolute;right:8px;bottom:8px;width:var(--h);padding:0}
+#qr-code svg{width:min(240px,70vw);height:auto;margin:6px auto 14px;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;stroke:none;fill:none}
+.field{display:block;font-size:14px;font-weight:500;margin-top:16px}.field select,.field textarea{display:block;width:100%;margin-top:6px;font-weight:400}
+.knob{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;margin-bottom:12px;font-size:14px;font-weight:500}.knob output{color:var(--dim);font-variant-numeric:tabular-nums}.knob input[type=color]{width:60px;padding:4px;cursor:pointer}
+.knob input[type=range]{appearance:none;grid-column:1/-1;width:100%;min-height:32px;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;--track:linear-gradient(to right,var(--hot) var(--p,50%),var(--muted) var(--p,50%))}
+.knob ::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--track)}.knob ::-moz-range-track{height:6px;border-radius:9px;background:var(--track)}
+.knob ::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;border:2px solid var(--hot);background:#fff;box-shadow:0 1px 3px #0003;transition:box-shadow .15s}.knob ::-moz-range-thumb{width:14px;height:14px;border-radius:50%;border:2px solid var(--hot);background:#fff}
+.knob input[type=range]:is(:hover,:focus-visible)::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--ring)}.knob input[type=range]:focus-visible{outline:0}.knob input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px var(--ring)}
+.thought .swatch{display:flex;height:40px}.swatch i{flex:1}.thought dl{display:grid;gap:1px;margin-top:4px}.thought dt{color:var(--dim);margin-top:7px}.thought .end{flex:none;border-top:1px solid var(--line)}.thought>:not(.end){transition:opacity .2s}.thought.off>:not(.end){opacity:.4}.thought textarea{min-height:66px}
+.skill{display:grid;grid-template-columns:1fr 290px;gap:24px;margin-top:20px;align-items:start}#skill-text{height:calc(100dvh - 330px);min-height:320px;font:13.5px/1.65 ui-monospace,Consolas,monospace;padding:16px;display:block}.savebar{margin-top:12px}.savebar input{flex:1 1 220px}#skill-state{margin-top:8px}
+.skill aside{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:16px 18px;max-height:calc(100dvh - 190px);overflow-y:auto;box-shadow:var(--up)}.skill aside h2{font-size:16px}.skill ol{list-style:none;padding:0}.skill li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.skill li:last-child{border:0}
+label.btn:focus-within{box-shadow:0 0 0 3px var(--ring)}
+#info .past{list-style:none;padding:0;margin-top:14px;display:grid;gap:12px}.past li{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:12px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere;transition:border-color .15s,background .15s}.past .now{border-color:var(--ink)}.past .row{margin-top:8px}.shot{border:0;padding:0;background:none;cursor:pointer;align-self:start}.shot img{width:72px;height:112px;object-fit:cover;border-radius:8px}
+#info h2{font-size:22px;line-height:1.25;margin-bottom:6px}#info h3{font-size:14px;margin:24px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+#info dl{display:grid;margin-top:12px}#info dl>div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}#info dl>div:first-child{border:0}#info dt{color:var(--dim)}#info ol:not(.past){padding:0;list-style:none;counter-reset:m;display:grid;gap:10px}#info ol:not(.past) li{counter-increment:m;display:grid;grid-template-columns:22px 1fr;gap:10px}#info ol:not(.past) li::before{content:counter(m);font-size:12px;line-height:22px;height:22px;text-align:center;border-radius:6px;background:var(--muted);color:var(--dim)}#info p a{text-decoration:underline;text-underline-offset:4px}
+#say{position:fixed;left:50%;bottom:20px;translate:-50%;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--red);border:1px solid var(--line);font-size:14px;font-weight:500;padding:12px 16px;border-radius:10px;box-shadow:0 10px 30px #00000033;z-index:9;width:max-content;max-width:90vw}
+
+#bar{display:none}
+@media(max-width:1080px){#proj{display:block;height:auto}#stage{height:calc(100dvh - 110px)}#info{border:0;overflow:visible}#info>#log{flex:none;height:50dvh}.show{grid-template-columns:1fr;gap:16px}.show .posters{order:-1}}
+@media(max-width:780px),(max-height:480px){
+  body,body.mini{display:block;background:var(--bg);height:auto;padding-bottom:calc(64px + env(safe-area-inset-bottom))}html{height:auto}
+  #inset{height:auto;margin:0;border-radius:0;box-shadow:none;overflow:visible;display:block}
+  header{padding:0 16px}#fold,header hr{display:none}header .logo{display:flex;margin:0;padding:0}header .logo span{display:none}.find{flex:1}#crumb:not(:empty)~.find,body:has(#crumb:not(:empty)) header .logo{display:none}#crumb a{min-height:44px;display:flex;align-items:center}
+  /* Thanh bên thành thanh dưới cùng, trong tầm ngón cái */
+  #nav{position:fixed;inset:auto 0 0;z-index:7;height:auto;flex-direction:row;gap:0;padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);overflow:visible}#nav .logo,#tree{display:none}
+  #nav .links{display:flex;flex:1}#nav .links a{flex:1 1 auto;flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:0;font-size:12px;background:none}#nav .links svg{width:20px;height:20px}#nav small{display:none}
+  #nav #new{order:2;flex:none;align-self:center;width:46px;height:46px;margin:0 4px;padding:0;justify-content:center;border-radius:14px}#new .lb{display:none}
+  main{padding:20px 16px 32px}h1{font-size:25px}.filters select{flex:1 1 130px}
+  .show{padding:14px}.show .posters{grid-auto-columns:38%;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;scroll-padding:14px;scroll-snap-type:x proximity}.posters a{scroll-snap-align:start}.show .body{padding:0}
+  table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 14px;border-bottom:1px solid var(--line)}tr:last-child{border:0}td{border:0;padding:3px 0}td:empty{display:none}
+  .board{grid-template-columns:repeat(5,78vw);scroll-snap-type:x mandatory}.col{scroll-snap-align:start}
+  .skill{display:block}.skill aside{margin-top:20px;max-height:none}#skill-text{height:55dvh}
+  #stage{display:none}
+  #side{position:static;width:auto;height:auto;overflow:visible;clip-path:none;padding:20px 16px 0}#crumb .chip{display:none}#side>.row{display:flex;margin:8px 0 16px}#side>.btn{display:flex;margin-top:16px}
+  #side .vers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 12px}#side .ver{display:block;padding:0;margin:0;background:none;box-shadow:none}#side .ver :is(img,i){width:100%;height:auto;aspect-ratio:9/14;border-radius:14px;margin-bottom:8px;display:block}#side .ver b{font-size:15px}#side .ver span span{font-size:13px}
+  #info{padding:12px 16px 0}#info .seg{margin:0 -16px;padding:0 16px;top:var(--top)}
+  .playing{padding:0}.playing :is(header,#nav,#side,#info,.tools){display:none}
+  .playing #stage{position:fixed;inset:0;height:auto;container-type:normal;justify-content:start;align-items:stretch;gap:0;display:flex;background:var(--side);padding-top:env(safe-area-inset-top)}#stage::before{display:none}
+  .playing #bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 8px;color:#fff}
+  #bar .btn,#bar a{background:#ffffff1f;color:#fff;border:0;border-radius:var(--r2);padding:0 10px;flex:none;box-shadow:none}
+  #bar a{white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500}#bar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .playing.sheet #stage{bottom:58dvh}.playing.sheet #info{display:flex;position:fixed;inset:42dvh 0 0;z-index:6;border-radius:18px 18px 0 0;overflow-y:auto;padding:4px 16px calc(12px + env(safe-area-inset-bottom))}
+  .playing.sheet #info .seg{top:-4px}
+  .playing.sheet #info>#log{flex:1;height:auto;min-height:0}
+  .playing #phone{flex:1;width:100%;margin:0;height:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::backdrop{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<aside id="nav"><a class="logo" href="#home" aria-label="GameMorph, về danh sách dự án"><i></i><span>GameMorph</span></a>
+<button class="btn go" id="new" title="Tạo dự án" aria-label="Tạo dự án" hidden></button>
+<nav class="links" id="links" aria-label="Chính"></nav><nav id="tree" aria-label="Dự án và các bản"></nav></aside>
+<div id="inset"><header><button class="btn quiet" id="fold" aria-label="Thu gọn thanh bên" title="Thu gọn thanh bên"></button><hr><a class="logo" href="#home" aria-label="GameMorph, về danh sách dự án"><i></i><span>GameMorph</span></a><div id="crumb"></div>
+<label class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Tìm dự án" aria-label="Tìm dự án, vật liệu, kiểu điều khiển, thẻ"></label><claude-share></claude-share></header>
+<main id="main"><p class="dim">Đang mở...</p></main></div>
+<dialog id="dlg" aria-labelledby="dt"><form id="f"><h2 id="dt">Tạo dự án mới</h2><label for="url"><b>Link game tham khảo</b></label><input id="url" type="url" required placeholder="https://play.google.com/store/apps/details?id=...">
+<h3>Bạn muốn 5 bản như thế nào?</h3><p class="dim small">Bỏ trống mục nào thì Claude tự chọn mục đó.</p><div id="ask"></div>
+<div class="foot"><p class="err" id="err" role="alert"></p><p class="dim small">Claude trên máy bạn sẽ đề xuất 5 ý tưởng để bạn duyệt trước, chưa viết game ngay.</p><div class="row"><button class="btn quiet" type="button" id="cancel">Hủy</button><button class="btn go">Lên 5 ý tưởng</button></div></div></form></dialog>
+<dialog id="mix" aria-labelledby="mt"><form id="mix-form"><h2 id="mt">Lai hai bản</h2><p class="dim">Claude ghép thành một bản mới, hai bản cũ giữ nguyên. Tốn thời gian và hạn mức như viết một bản.</p>
+<label class="field">Lấy cách chơi và điều khiển của<select id="mix-play"></select></label><label class="field">Lấy hình ảnh và vật liệu của<select id="mix-look"></select></label><label class="field">Dặn thêm, không bắt buộc<textarea id="mix-note" maxlength="4000"></textarea></label>
+<p class="err" id="mix-err" role="alert"></p><div class="row" style="justify-content:end;margin-top:14px"><button class="btn quiet" type="button" id="mix-cancel">Hủy</button><button class="btn go">Tạo bản lai</button></div></form></dialog>
+<dialog id="qr" aria-labelledby="qt"><h2 id="qt">Chia sẻ <span id="qr-name"></span></h2>
+<section class="way"><div><h3>Điện thoại cùng Wi-Fi</h3><p class="dim small">Quét mã để chơi. Dùng được tới khi tắt app. Nếu Windows hỏi quyền cho Node.js, chọn cho phép ở mạng riêng.</p></div><button class="btn" type="button" data-way="lan">Tạo mã</button></section>
+<section class="way"><div><h3>Link công khai 30 phút</h3><p class="dim small">Gửi cho người ở xa. Ai có link đều chơi được, máy bạn phải đang mở app. Đi qua Cloudflare.</p></div><button class="btn" type="button" data-way="public">Tạo link</button></section>
+<section class="way"><div><h3>Một file HTML</h3><p class="dim small">Gửi file cho người khác, mở bằng trình duyệt là chơi, không cần mạng.</p></div><a class="btn" id="qr-file" download>Tải file</a></section>
+<div id="qr-out" role="status"></div>
+<div class="row" style="justify-content:end;margin-top:18px"><button class="btn quiet" type="button" id="qr-off">Ngừng mọi link</button><button class="btn go" type="button" id="qr-close">Xong</button></div></dialog>
+<script type="module">
+import {STAGES,GENRES,meta,plays,filterProjects} from './filter.js';
+import {BRIEF,NOTE_MAX,briefLines} from './brief.js';
+const $=i=>document.getElementById(i),main=$('main');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const hex=c=>/^#[0-9a-f]{3,8}$/i.test(c)?c:'#888';
+const web=u=>/^https?:/i.test(u)?esc(u):'#home';
+const BUSY=['queued','writing','testing','fixing','polishing','reading','planning'],busy=x=>BUSY.includes(x.status),live=v=>v?.status==='ready'||v?.status==='editing';
+const small=matchMedia('(max-width:780px),(max-height:480px)');
+// Biểu tượng của Lucide (ISC, lucide.dev)
+const ICON={star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>',
+  board:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/>',
+  skill:'<path d="M12 5v16"/><path d="M16 13h2"/><path d="M16 9h2"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/><path d="M6 13h2"/><path d="M6 9h2"/>',
+  grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+  list:'<path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>',
+  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  max:'<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+  image:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  copy:'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  phone:'<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  chat:'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  mix:'<circle cx="15" cy="9" r="7"/><circle cx="9" cy="15" r="7"/>',
+  send:'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+  down:'<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
+  up:'<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
+  back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  next:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  swap:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  x:'<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>',
+  side:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>',
+  right:'<path d="m9 18 6-6-6-6"/>',
+  folder:'<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`,STAR=ic('star');
+/** Chuyển động vào: mờ dần và trồi nhẹ, lần lượt từng phần. Chỉ gọi khi người dùng chuyển cảnh, không gọi khi dữ liệu tự cập nhật. */
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const rise=(els,gap=35)=>{if(!calm.matches)[...els].forEach((x,i)=>x.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,delay:Math.min(i,10)*gap,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))};
+const day=d=>new Date(d).toLocaleDateString('vi-VN');
+const opts=(list,now,first)=>(first?`<option value="">${first}</option>`:'')+list.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${v===now?'selected':''}>${esc(t)}</option>`}).join('');
+
+// Chạy bằng app thì lấy dự án từ API. Trên claude.ai hoặc hosting tĩnh thì đọc projects.json.
+const json=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
+const api=await json('api/projects').catch(()=>null);
+const projects=new Map((api?api.projects:await json('projects.json')).map(p=>[p.id,p]));
+const dir=(p,v)=>(api?`http://${location.hostname}:${api.gamePort}/`:'')+`${p.id}/${v.id}/`;
+const img=(p,v,h=v.current)=>live(v)?`<img src="${dir(p,v)}shot-start.${api?'png?h='+h:'jpg'}" width="390" height="760" alt="" loading="lazy">`:`<i ${v.palette?`style="background:${hex(v.palette[0])}"`:''}></i>`;
+const post=async(u,b={})=>{const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||'Không lưu được');return r.status===204||r.status===202?null:r.json()};
+
+/* ---- Lưu giai đoạn, yêu thích, bản được chọn, lượt chơi: app ghi qua API, claude.ai ghi vào db của trang ---- */
+let db=null,queue=Promise.resolve();
+const canEdit=()=>!!(api||db);
+const local=(p,c)=>{p.meta={...meta(p),...c};refresh()};
+function save(p,change,send,write){
+  const before=p.meta;local(p,change);
+  queue=queue.then(()=>api?send():write()).catch(e=>{p.meta=before;refresh();say('Chưa lưu được: '+(e?.message||e?.code||'lỗi không rõ'))});
+}
+const put=async(p,c)=>{const d=db.doc('projects/'+p.id),s=await d.get();return s.exists?d.update(c):d.set(c)};
+const edit=(p,c)=>canEdit()&&save(p,c,()=>post(`api/projects/${p.id}/meta`,c),()=>put(p,c));
+const played=(p,v)=>{if(!canEdit())return;const n={...meta(p).plays,[v.id]:(meta(p).plays[v.id]||0)+1};save(p,{plays:n},()=>post(`api/projects/${p.id}/play`,{version:v.id}),()=>put(p,{plays:n}))};
+function say(t){let n=$('say');if(!n){n=document.createElement('p');n.id='say';n.setAttribute('role','alert');document.body.append(n);rise([n])}n.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>n.remove(),6000)}
+
+/* ---- Danh sách ---- */
+const look={q:'',stage:'',genre:'',tag:'',sort:'new',view:'grid'};
+try{Object.assign(look,JSON.parse(localStorage.gamemorph||'{}'),{q:''})}catch{}
+const keep=()=>{try{localStorage.gamemorph=JSON.stringify(look)}catch{}};
+const all=()=>[...projects.values()];
+const ready=p=>p.versions.filter(live).length;
+const stageChip=p=>`<span class="chip s-${esc(meta(p).stage)}">${STAGES[meta(p).stage]||''}</span>`;
+const work=p=>p.status==='error'?'<span class="chip bad">Bị lỗi</span>':p.status==='review'?'<span class="chip wait">Chờ duyệt ý tưởng</span>':busy(p)||p.versions.some(busy)?`<span class="chip wait">Đang tạo ${busy(p)?'ý tưởng':`${ready(p)}/${p.versions.length}`}</span>`:p.versions.some(v=>v.status==='editing')?'<span class="chip wait">Đang sửa</span>':'';
+const star=p=>canEdit()?`<button class="star ${meta(p).favorite?'on':''}" data-fav="${p.id}" aria-pressed="${meta(p).favorite}" aria-label="Yêu thích ${esc(p.title)}">${STAR}</button>`:'';
+const strip=p=>`<div class="strip">${p.versions.slice(0,5).map(v=>img(p,v)).join('')}</div>`;
+const card=p=>`<article class="show"><div class="body"><div class="row between"><div class="row">${stageChip(p)}${work(p)}</div>${star(p)}</div><h2><a href="#${p.id}">${esc(p.title)}</a></h2>
+  <p class="dim clamp">${esc(busy(p)?p.note:p.dna?.key||p.note||'')}</p><div class="row"><span class="tag">${esc(meta(p).genre)}</span>${meta(p).tags.slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <p class="dim small end">${ready(p)} bản, ${plays(p)} lượt chơi, tạo ${day(p.createdAt)}</p></div><div class="posters">${p.versions.slice(0,6).map((v,i)=>`<a href="#${p.id}${p.status==='review'?'':'-'+(i+1)}">${img(p,v)}<span>${esc(v.title)}</span></a>`).join('')}</div></article>`;
+const table=l=>`<table><thead><tr><th></th><th>Dự án</th><th>Giai đoạn</th><th>Thể loại</th><th>Bản</th><th>Lượt chơi</th><th>Ngày tạo</th><th></th></tr></thead><tbody>${l.map(p=>`<tr><td>${p.versions[0]?img(p,p.versions[0]):''}</td><td><a href="#${p.id}"><b>${esc(p.title)}</b></a><br><span class="dim small">${esc(meta(p).tags.join(', '))}</span></td><td>${stageChip(p)} ${work(p)}</td><td>${esc(meta(p).genre)}</td><td>${ready(p)} bản</td><td>${plays(p)} lượt chơi</td><td>${day(p.createdAt)}</td><td>${star(p)}</td></tr>`).join('')}</tbody></table>`;
+
+const page=()=>location.hash.slice(1)||'home';
+const at=()=>{const [,id,n]=/^#(.+?)(?:-(\d+))?$/.exec(location.hash)||[];return projects.has(id)?{p:projects.get(id),n:n?+n-1:-1}:{}};
+function navbar(){
+  const fav=filterProjects(all(),{favorite:true}).length,here=at().p?'home':page();
+  $('links').innerHTML=[['home','Dự án',filterProjects(all()).length,'grid'],['favorites','Yêu thích',fav,'star'],['board','Bảng giai đoạn','','board'],...(api?[['skill','Skill','','skill']]:[])].map(([h,t,n,k])=>`<a href="#${h}" title="${t}" ${h===here?'aria-current="page"':''}>${ic(k)}<span>${t}</span>${n===''?'':`<small>${n}</small>`}</a>`).join('');
+  const {p,n}=at(),rest=filterProjects(all()).filter(x=>x!==p).slice(0,6);
+  $('crumb').innerHTML=p?`<a href="#home">Dự án</a>${ic('right')}<span>${esc(p.title)}</span>${stageChip(p)}${work(p)}`:'';
+  $('tree').innerHTML=(p&&p.status!=='review'&&p.versions.length?`<h2>${esc(p.title)}</h2>${vers(p,n)}`:'')+(rest.length?`<h2>${p?'Dự án khác':'Mở nhanh'}</h2>${rest.map(x=>`<a class="ver" href="#${x.id}" title="${esc(x.title)}">${x.versions[0]?img(x,x.versions[0]):'<i></i>'}<span><b>${esc(x.title)}</b><span>${ready(x)} bản</span></span></a>`).join('')}`:'');
+}
+/** Bản đang mở: theo địa chỉ, rồi bản được chọn, rồi bản đầu tiên chơi được. */
+const current=(p,n)=>p.versions[n]||p.versions.find(v=>v.id===meta(p).picked&&live(v))||p.versions.find(live)||p.versions[0];
+/** Danh sách bản: thanh bên dùng trên máy tính, trang dự án dùng trên điện thoại. */
+const vers=(p,n)=>`<div class="vers">${p.versions.map((x,j)=>`<a class="ver" href="#${p.id}-${j+1}" title="${esc(x.title)}" ${x===current(p,n)?'aria-current="true"':''}>${img(p,x)}<span><b>${esc(x.title)}</b><span>${x.id===meta(p).picked?'Bản được chọn':esc(x.status==='ready'?x.short||x.howTo:x.note||'Đang sửa')}${jank(x)?' · Giật':''}</span></span></a>`).join('')}</div>${api&&p.versions.filter(x=>x.current).length>1?`<button class="btn" data-mix title="Lai hai bản">${ic('mix')}<span class="lb">Lai hai bản</span></button>`:''}`;
+function results(){
+  const box=$('ideas');if(!box)return;const favorite=page()==='favorites',f={...look,favorite},l=filterProjects(all(),f);
+  $('seg').innerHTML=[['','Tất cả'],...Object.entries(STAGES)].map(([k,t])=>`<button data-stage="${k}" aria-pressed="${look.stage===k}">${t}<small>${filterProjects(all(),{...f,stage:k}).length}</small></button>`).join('');
+  $('tag').innerHTML=opts([...new Set(all().flatMap(p=>meta(p).tags))].sort((a,b)=>a.localeCompare(b,'vi')),look.tag,'Mọi thẻ');
+  const on=look.q||look.stage||look.genre||look.tag;$('clear').hidden=!on;
+  box.innerHTML=l.length?(look.view==='list'?table(l):`<div class="shows">${l.map(card).join('')}</div>`)
+    :`<div class="empty">${ic(favorite&&!on?'star':'folder')}<b>${on?'Không có dự án nào khớp':favorite?'Chưa có dự án yêu thích':'Chưa có dự án nào'}</b>${on?'Thử bỏ bớt bộ lọc.':favorite?'Bấm ngôi sao trên một dự án để thêm vào đây.':api?'Bấm "Tạo dự án" và dán link một game.':''}</div>`;
+}
+function listing(){
+  main.innerHTML=`<div class="head"><div><h1>${page()==='favorites'?'Dự án yêu thích':'Dự án'}</h1><p class="dim">Mỗi game tham khảo là một dự án. Bấm vào một bản để chơi ngay.</p></div><div class="seg right" role="group" aria-label="Kiểu xem"><button data-view="grid" aria-pressed="${look.view!=='list'}">${ic('grid')}Thẻ</button><button data-view="list" aria-pressed="${look.view==='list'}">${ic('list')}Danh sách</button></div></div>
+  <div class="filters"><div class="seg" id="seg" role="group" aria-label="Lọc theo giai đoạn"></div><select id="genre" aria-label="Thể loại">${opts(GENRES,look.genre,'Mọi thể loại')}</select><select id="tag" aria-label="Thẻ"></select><select id="sort" aria-label="Sắp xếp">${opts([['new','Mới nhất'],['old','Cũ nhất'],['name','Tên A đến Z'],['plays','Chơi nhiều nhất']],look.sort)}</select><button class="btn quiet" id="clear" data-clear>Bỏ lọc</button>
+  </div><div id="ideas"></div>`;
+  for(const k of['genre','tag','sort'])$(k).onchange=e=>{look[k]=e.target.value;keep();results()};
+  results();
+}
+function board(){
+  main.innerHTML=`<div class="head"><h1>Bảng giai đoạn</h1><p class="dim">${canEdit()?'Kéo thẻ sang cột khác, hoặc chọn giai đoạn ngay trên thẻ.':''}</p></div><div class="board">${Object.entries(STAGES).map(([k,t])=>{const l=filterProjects(all(),{q:look.q,stage:k});
+    return `<section class="col" data-col="${k}"><h2>${t}<span class="dim">${l.length}</span></h2>${l.map(p=>`<article class="idea" ${canEdit()?'draggable="true"':''} data-card="${p.id}">${strip(p)}<div class="body"><h3><a href="#${p.id}" draggable="false">${esc(p.title)}</a></h3><div class="row"><span class="tag">${esc(meta(p).genre)}</span>${work(p)}</div>${canEdit()?`<select data-move="${p.id}" aria-label="Giai đoạn của ${esc(p.title)}">${opts(Object.entries(STAGES),k)}</select>`:''}</div></article>`).join('')}</section>`}).join('')}</div>`;
+}
+
+/* ---- Skill: cẩm nang Claude đọc trước khi lên ý tưởng, viết và sửa game ---- */
+let skill=null; // {text,n,versions,draft,note}, giữ bản đang gõ khi chuyển trang
+const dirty=()=>skill.draft!==skill.text;
+async function skillPage(){
+  main.innerHTML='<p class="dim">Đang mở skill...</p>';
+  try{const s=await json('api/skill');skill=skill&&dirty()?{...s,...(skill.n===s.n?{}:{n:skill.n}),draft:skill.draft,note:skill.note}:{...s,draft:s.text,note:''}}catch(e){main.innerHTML=`<p class="err">Không đọc được skill (${esc(e.message)}). Hãy đóng app rồi chạy lại start.bat.</p>`;return}
+  if(page()==='skill'){drawSkill();rise(main.querySelectorAll('.head,.skill>*'))}
+}
+function drawSkill(){
+  main.innerHTML=`<div class="head"><div><h1>vibe-web-game</h1><p class="dim">Claude đọc skill này trước mỗi lần lên ý tưởng, viết và sửa game. Bản mới áp dụng cho lượt làm tiếp theo.</p></div><div class="row"><label class="btn">${ic('up')}Nạp file SKILL.md<input id="skill-file" type="file" accept=".md,.txt,text/markdown,text/plain" hidden></label><button class="btn" data-skill="download">${ic('down')}Tải về</button></div></div>
+  <div class="skill"><form id="skill-form"><textarea id="skill-text" spellcheck="false" aria-label="Nội dung skill" required>${'\n'+esc(skill.draft)}</textarea>
+  <div class="row savebar"><input id="skill-note" maxlength="200" placeholder="Lần này bạn đổi gì? (không bắt buộc)" aria-label="Ghi chú cho bản này" value="${esc(skill.note)}"><button class="btn quiet" type="button" data-skill="undo">Bỏ thay đổi</button><button class="btn go">Lưu bản ${skill.versions.at(-1).n+1}</button></div><p class="dim small" id="skill-state" role="status"></p></form>
+  <aside><h2>Các bản</h2><ol>${[...skill.versions].reverse().map((v,i)=>`<li><div class="row between"><b>Bản ${v.n}</b>${i?`<button class="btn" data-skill="open" data-n="${v.n}">Mở</button>`:'<span class="chip">Đang dùng</span>'}</div><p>${esc(v.note||'Không có ghi chú')}</p><p class="dim small">${new Date(v.at).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})}</p></li>`).join('')}</ol></aside></div>`;
+  skillState();
+}
+function skillState(t){
+  const on=dirty();main.querySelector('#skill-form .go').disabled=!on;main.querySelector('[data-skill=undo]').disabled=!on;main.querySelectorAll('[data-skill=open]').forEach(b=>b.disabled=on);
+  $('skill-state').textContent=t||(on?'Có thay đổi chưa lưu.':`Đang dùng bản ${skill.n}.`);
+}
+const setDraft=(text,note,t)=>{skill.draft=text.replace(/\r\n/g,'\n');skill.note=note;$('skill-text').value=skill.draft;$('skill-note').value=note;$('skill-text').scrollTop=0;skillState(t)};
+main.addEventListener('input',e=>{if(e.target.id==='skill-text'){skill.draft=e.target.value;skillState()}if(e.target.id==='skill-note')skill.note=e.target.value});
+main.addEventListener('change',async e=>{
+  const f=e.target.id==='skill-file'&&e.target.files[0];if(!f)return;e.target.value='';
+  if(f.size>800000)return say('File quá lớn, skill tối đa 200.000 ký tự');
+  if(dirty())return say('Bạn đang có thay đổi chưa lưu. Lưu hoặc bỏ thay đổi trước khi nạp file.');
+  setDraft(await f.text(),`Nạp từ ${f.name}`.slice(0,200));if(!dirty())skillState('File này giống hệt bản đang dùng.');
+});
+main.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-skill]');if(!b)return;const k=b.dataset.skill;
+  if(k==='undo'){skill=null;return skillPage()}
+  if(k==='download'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([skill.text],{type:'text/markdown'}));a.download='SKILL.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return}
+  try{const {text}=await json('api/skill/'+b.dataset.n);setDraft(text,`Dùng lại bản ${b.dataset.n}`,`Đang mở bản ${b.dataset.n}. Bấm lưu để dùng lại bản này.`);if(!dirty())skillState('Bản này giống hệt bản đang dùng.')}catch{say('Không mở được bản này')}
+});
+main.addEventListener('submit',async e=>{
+  if(e.target.id!=='skill-form')return;e.preventDefault();const go=e.target.querySelector('.go');go.disabled=true;
+  try{const s=await post('api/skill',{text:skill.draft,note:skill.note,base:skill.n});skill={...s,draft:s.text,note:''};if($('skill-form')){drawSkill();skillState(`Đã lưu bản ${s.n}. Lượt làm game tiếp theo sẽ dùng bản này.`)}}catch(x){go.disabled=false;say(x.message)}
+});
+
+/* ---- Trang dự án ---- */
+let shown='',tab='info',peek=null; // peek: mốc cũ đang xem thử
+function project(p,n){
+  if(p.status==='review')return review(p);
+  const v=current(p,n),i=p.versions.indexOf(v),d=p.dna,m=meta(p);
+  if(peek&&(peek.key!==`${p.id}/${v?.id}/${v?.current}`))peek=null;
+  const h=peek?.n||v?.current;
+  document.body.classList.toggle('playing',n>=0&&!!v);
+  if($('proj')?.dataset.id!==p.id||!$('phone')){
+    shown='';
+    main.innerHTML=`<div id="proj" data-id="${p.id}"><nav id="side" aria-label="Các bản vibe"></nav>
+    <section id="stage"><div id="bar"></div><div id="phone"></div><div class="tools"><label><select id="ratio" aria-label="Khung game"><option value=".5625">Khung 9x16</option><option value=".4615">Khung 9x19.5</option><option value=".75">Khung 3x4</option></select></label><button class="btn" data-full aria-label="Toàn màn hình" title="Toàn màn hình">${ic('max')}</button>${api?'<button class="btn" data-phone>'+ic('share')+'Chia sẻ</button>':''}</div></section>
+    <section id="info"></section></div>`;
+    sizer.disconnect();sizer.observe($('phone'));
+    $('ratio').onchange=e=>$('phone').style.setProperty('--r',e.target.value);
+  }
+  $('side').innerHTML=`<h1>${esc(p.title)}</h1><div class="row">${stageChip(p)}${work(p)}</div>${vers(p,n)}`;
+  $('stage').style.setProperty('--shot',live(v)?`url("${dir(p,v)}shot-start.${api?'png?h='+h:'jpg'}")`:'');
+  side(p,v,d,m);
+  if(v)$('bar').innerHTML=`<a href="#${p.id}">${ic('back')}Quay lại</a><b>${esc(v.title)}</b>${api&&live(v)?`<button class="btn" data-sheet>${ic('chat')}Chat</button>`:''}<a href="#${p.id}-${(i+1)%p.versions.length+1}">Bản sau${ic('next')}</a>`;
+  // Chỉ nạp lại khung khi đổi bản hoặc đổi trạng thái, để cập nhật tiến độ không ngắt ván đang chơi
+  const hide=small.matches&&n<0,key=hide?'':live(v)?[v.id,h].join():v?[v.id,v.status,v.note].join():p.note;
+  if(key===shown)return;shown=key;
+  const ph=$('phone');ph.style.setProperty('--b',v?hex(v.palette[0]):'');
+  ph.innerHTML=hide?'':live(v)?`<iframe src="${dir(p,v)}index.html${api?'?h='+h:''}" title="${esc(v.title)}" allow="autoplay; fullscreen"></iframe>`
+    :`<div class="busy ${busy(v||p)?'run':''}" style="background:var(--side)"><span class="pal">${(v?.palette||[]).map(c=>`<i style="background:${hex(c)}"></i>`).join('')}</span><span>${esc((v||p).note)}</span>${api&&v?.status==='error'?`<button class="btn" data-retry="${v.id}">Làm lại bản này</button>`:''}</div>`;
+  if(v&&tweak.at===v.id+v.current&&!peek)ph.querySelector('iframe')?.addEventListener('load',()=>send(tweak.v));
+  if(live(v)&&!calm.matches)ph.firstElementChild?.animate([{opacity:0},{opacity:1}],{duration:320});
+  fit();
+  // shortcut: mở một bản đủ 5 giây là một lượt chơi, vì game chặn tiêu điểm nên không biết lúc bấm; muốn chính xác thì cho game tự báo
+  clearTimeout(waiting);const f=ph.querySelector('iframe');
+  if(f)waiting=setTimeout(()=>f.isConnected&&!document.hidden&&played(p,v),5000);
+}
+let waiting;
+/** Khung bên phải. Chat và Lịch sử cần app chạy Claude nên trang chỉ xem không có. */
+function side(p,v,d,m){
+  const box=$('info'),on=api&&live(v),now=on?tab:'info',id=`${now}/${p.id}/${v?.id}`;
+  if(now==='tune'&&box.dataset.id===id&&box.dataset.at===tuneAt(v))return;
+  if(now==='art'&&box.dataset.id===id&&box.dataset.art===artAt(v))return;
+  if(now!=='chat'||box.dataset.id!==id||!$('log')){
+    const t=on?`<div class="seg" role="tablist">${[['info','Tổng quan'],['chat','Chat'],['tune','Tinh chỉnh'],['art','Hình'],['past',`Lịch sử<small>${v.history?.length||0}</small>`]].map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${now===k}">${t}</button>`).join('')}</div>`:'';
+    box.innerHTML=t+(now==='chat'?`<div id="log" role="log" tabindex="0" aria-label="Tin nhắn"></div><form id="talk"><textarea id="text" maxlength="4000" required rows="3" aria-label="Yêu cầu sửa game" placeholder="Bạn muốn sửa gì ở ${esc(v.title)}?"></textarea><button class="btn go" aria-label="Gửi">${ic('send')}</button></form>`:now==='past'?past(v):now==='tune'?tuner(v):now==='art'?artist(p,v):panel(p,v,d,m));
+    const moved=box.dataset.id&&box.dataset.id!==id;box.dataset.id=id;box.dataset.at=tuneAt(v);box.dataset.art=artAt(v);
+    if(now==='chat')$('text').value=drafts[p.id+v.id]||'';
+    if(moved)rise([...box.children].filter(x=>!x.matches('.seg')),20);
+  }
+  if(now!=='chat')return;
+  box.querySelector('.seg small').textContent=v.history?.length||0;
+  const editing=v.status==='editing',log=$('log'),had=log.childElementCount,sig=JSON.stringify([v.chat,v.current,v.note,editing,peek]);if(log.dataset.sig===sig)return;
+  log.dataset.sig=sig;
+  log.innerHTML=(v.chat?.length?v.chat.map(c=>`<div class="msg ${c.from==='user'?'me':''}">${esc(c.text)}${c.n?`<button class="link" data-peek="${c.n}">${c.n===h(v)?'Đang hiện':'Xem'} mốc ${c.n}</button>`:''}</div>`).join(''):`<div class="dim">Nhắn điều bạn muốn đổi, ví dụ "bi bay nhanh hơn" hoặc "đổi nền sang buổi tối". Claude sửa, chơi thử từng màn rồi game bên cạnh tự cập nhật.</div>`)
+    +(editing?`<div class="msg wait" role="status"><span class="spin"></span>${esc(v.note||'Đang làm')}<button class="link" data-halt>Dừng</button></div>`:'');
+  log.scrollTop=log.scrollHeight;if(had&&log.childElementCount>had)rise([log.lastElementChild]);$('talk').querySelector('.go').disabled=editing;
+}
+/* Tinh chỉnh: kéo là game bên cạnh đổi ngay, bấm lưu mới ghi thành mốc */
+let tweak={at:'',v:{}};
+const tuneAt=v=>v?[v.id,v.current,v.status,v.note,peek?.n].join():'';
+const spec=v=>v?.history?.find(x=>x.n===v.current)?.tune;
+const send=values=>$('phone')?.querySelector('iframe')?.contentWindow.postMessage({gm:'tune',values},'*');
+const mark=()=>{const on=Object.keys(tweak.v).length>0;for(const k of['tune-save','tune-reset'])if($(k))$(k).disabled=!on};
+const pct=(t,x)=>(x-t.min)/(t.max-t.min)*100;
+const vi=n=>String(n).replace('.',',');
+function tuner(v){
+  const key=v.id+v.current;if(tweak.at!==key)tweak={at:key,v:{}};
+  const s=spec(v),h=v.history.find(x=>x.n===v.current);
+  if(v.status==='editing')return `<p class="row" role="status"><span class="spin"></span>${esc(v.note||'Đang làm')}</p>`;
+  if(peek)return `<p>Bạn đang xem mốc ${peek.n}. Quay về mốc đó hoặc xem lại mốc đang dùng để chỉnh.</p><p style="margin-top:14px"><button class="btn" data-peek="${v.current}">Xem mốc đang dùng</button></p>`;
+  if(!s)return `<p>Bản này chưa có thanh trượt. Claude sẽ đọc game và thêm các mục đáng chỉnh như tốc độ, trọng lực, màu.</p><p class="dim small" style="margin:8px 0 14px">Chỉ cần làm một lần, tốn khoảng một tin nhắn chat. Sau đó kéo chỉnh không dùng Claude.</p><button class="btn go" data-addtune>${ic('plus')}Thêm bảng chỉnh</button>`;
+  return (h.warn?`<p class="err small" style="margin-bottom:14px">Với số đang lưu, máy chơi thử chưa qua hết: ${esc(h.warn)}</p>`:'')+`<div id="tune">${s.map(t=>{const x=tweak.v[t.id]??t.value;return `<label class="knob"><span>${esc(t.label)}</span>${t.color?`<input type="color" data-tune="${t.id}" value="${esc(x)}">`:`<output>${vi(x)}</output><input type="range" data-tune="${t.id}" min="${t.min}" max="${t.max}" step="${t.step}" value="${x}" style="--p:${pct(t,x)}%">`}</label>`}).join('')}</div>
+    <div class="row" style="margin-top:18px"><button class="btn go" id="tune-save" data-savetune ${Object.keys(tweak.v).length?'':'disabled'}>Lưu thành mốc mới</button><button class="btn" id="tune-reset" data-resettune ${Object.keys(tweak.v).length?'':'disabled'}>Bỏ thay đổi</button></div><p class="dim small" style="margin-top:10px">Kéo là game đổi ngay. Khi lưu, máy chơi thử lại các màn, không dùng Claude.</p>`;
+}
+main.addEventListener('input',e=>{
+  const id=e.target.dataset?.tune;if(!id)return;const v=at().p?.versions.find(x=>x.id===$('info').dataset.id.split('/')[2]),t=spec(v).find(x=>x.id===id),x=t.color?e.target.value:+e.target.value;
+  if(x===t.value)delete tweak.v[id];else tweak.v[id]=x;
+  const o=e.target.parentElement.querySelector('output');if(o){o.textContent=vi(x);e.target.style.setProperty('--p',pct(t,x)+'%')}mark();send({[id]:x});
+});
+
+/* Hình: Codex vẽ vài hình, người dùng chọn một, Claude đưa vào game */
+const artAt=v=>v?[JSON.stringify(v.art),v.status].join():'',wish={};
+function artist(p,v){
+  const a=v.art,k=p.id+v.id,w=wish[k]??={text:a?.text||'',kind:a?.kind||'sprite'};
+  if(a?.status==='drawing')return `<p class="row" role="status"><span class="spin"></span>Codex đang vẽ: ${esc(a.text)}</p><p class="dim small" style="margin:8px 0 14px">Thường mất vài phút. Bạn cứ chơi hoặc làm việc khác.</p><button class="btn" data-artstop>${ic('stop')}Dừng vẽ</button>`;
+  return `${a?.status==='error'?`<p class="err" style="margin-bottom:14px">${esc(a.note)}</p>`:''}${a?.picks?.length?`<p>${v.status==='editing'?'Đang đưa hình vào game, xem tiến độ ở tab Chat.':'Chọn một hình. Claude đưa vào game rồi chơi thử, tốn khoảng một tin nhắn chat.'}</p><div class="picks">${a.picks.map((x,i)=>`<figure><img src="${dir(p,v)}art/${esc(x.file)}" alt="Hình ${i+1}: ${esc(a.text)}"><button class="btn go" data-useart="${esc(x.file)}" ${v.status==='editing'?'disabled':''}>Dùng hình ${i+1}</button></figure>`).join('')}</div><h3>Vẽ hình khác</h3>`:''}
+  <form id="art-form"><div class="row" role="radiogroup" aria-label="Loại hình">${[['sprite','Nhân vật, đồ vật'],['scene','Ảnh nền']].map(([x,t])=>`<label class="pick"><input type="radio" name="kind" value="${x}" ${w.kind===x?'checked':''}><span>${t}</span></label>`).join('')}</div>
+  <label class="field">Vẽ gì<textarea id="art-text" maxlength="4000" required placeholder="Ví dụ: thay bình bóng tối bằng con quái lông xù màu tím, mắt to, trông buồn cười">${esc(w.text)}</textarea></label>
+  <div class="note"><b>Trước khi vẽ</b><p class="small">Mỗi lần vẽ 2 hình, tính vào hạn mức gói ChatGPT của bạn qua Codex và tốn nhiều hơn một tin nhắn thường. App không dùng API key. Máy cần có Codex đã đăng nhập.</p></div>
+  <button class="btn go">${ic('image')}Đồng ý, vẽ 2 hình</button></form>`;
+}
+main.addEventListener('input',e=>{const f=e.target.closest('#art-form');if(!f)return;const [,id,v]=$('info').dataset.id.split('/');wish[id+v]={text:$('art-text').value,kind:new FormData(f).get('kind')}});
+main.addEventListener('submit',e=>{
+  if(e.target.id!=='art-form')return;e.preventDefault();const [,id,version]=$('info').dataset.id.split('/');e.target.querySelector('.go').disabled=true;
+  post(`api/projects/${id}/art`,{version,...wish[id+version]}).catch(x=>{say(x.message);const b=main.querySelector('#art-form .go');if(b)b.disabled=false});
+});
+
+/* ---- Duyệt ý tưởng trước khi Claude viết game ---- */
+function review(p){
+  document.body.classList.remove('playing');shown='';
+  const typing=document.activeElement?.dataset?.wish,texts=Object.fromEntries([...main.querySelectorAll('[data-wish]')].map(x=>[x.dataset.wish,x.value])),caret=typing&&document.activeElement.selectionStart;
+  const keep=p.versions.filter(v=>!v.dropped).length,wait=p.versions.some(v=>v.status==='thinking'),want=briefLines(p.brief);
+  main.innerHTML=`<div class="head"><div><h1>Duyệt ý tưởng</h1><p class="dim">Chưa viết game nào. Đổi hoặc bỏ ý tưởng bạn không thích, rồi bấm bắt đầu.</p></div><button class="btn go" data-start ${wait||!keep?'disabled':''}>${wait?'Đang đổi ý tưởng':`Viết ${keep} bản game`}</button></div>
+  ${want.length?`<p class="row" style="margin-top:14px">${want.map(([k,t])=>`<span class="tag">${k}: ${esc(t)}</span>`).join('')}</p>`:''}
+  <div class="ideas" style="margin-top:20px">${p.versions.map(v=>`<article class="idea thought ${v.dropped?'off':''}"><div class="swatch">${(v.palette||[]).map(c=>`<i style="background:${hex(c)}"></i>`).join('')}</div><div class="body">
+    <div class="row">${v.dim?`<span class="chip s-prototype">${esc(v.dim)}</span>`:''}<span class="tag">${esc(v.short)}</span></div><h2>${esc(v.title)}</h2><p>${esc(v.pitch)}</p>
+    <dl class="small"><dt>Điều khiển</dt><dd>${esc(v.howTo)}</dd><dt>Vật liệu</dt><dd>${esc(v.material)}</dd><dt>Hình ảnh</dt><dd>${esc(v.visual)}</dd><dt>Điểm khác</dt><dd>${esc(v.twist)}</dd></dl></div>
+    <div class="body end">${v.status==='thinking'?`<p class="row" role="status"><span class="spin"></span>${esc(v.note)}</p>`:v.dropped?`<button class="btn" data-drop="${v.id}">${ic('undo')}Lấy lại ý tưởng này</button>`:`${/^Chưa đổi/.test(v.note)?`<p class="err small">${esc(v.note)}</p>`:''}<textarea data-wish="${v.id}" maxlength="4000" rows="2" aria-label="Muốn đổi ${esc(v.title)} thế nào" placeholder="Muốn đổi thế nào? Bỏ trống thì Claude nghĩ ý khác">${esc(texts[v.id]||'')}</textarea><div class="row"><button class="btn" data-idea="${v.id}">${ic('swap')}Đổi ý tưởng</button><button class="btn quiet" data-drop="${v.id}">${ic('x')}Bỏ</button></div>`}</div></article>`).join('')}</div>`;
+  if(typing){const t=main.querySelector(`[data-wish="${typing}"]`);t?.focus();t?.setSelectionRange(caret,caret)}
+}
+
+const drafts={},h=v=>peek?.n||v.current;
+const past=v=>`<p class="dim">Mỗi lần sửa là một mốc. Quay về mốc cũ không làm mất các mốc khác.</p><ol class="past">${[...(v.history||[])].reverse().map(x=>`<li ${x.n===h(v)?'class="now"':''}><button class="shot" data-peek="${x.n}" aria-label="Xem mốc ${x.n}">${img(at().p,v,x.n)}</button><div><b>Mốc ${x.n}</b> ${x.n===v.current?'<span class="chip">Đang dùng</span>':''}${x.skill?` <span class="tag">Skill bản ${x.skill}</span>`:''}<p>${esc(x.label)}</p><p class="dim small">${new Date(x.at).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})}</p><div class="row"><button class="btn" data-peek="${x.n}">${x.n===h(v)?'Đang xem':'Xem'}</button>${x.n===v.current?'':`<button class="btn go" data-back="${x.n}" ${v.status==='editing'?'disabled':''}>${ic('undo')}Quay về mốc này</button>`}</div></div></li>`).join('')}</ol>`;
+const perf=v=>v?.history?.find(x=>x.n===h(v))?.perf;
+const jank=v=>{const f=perf(v);return f&&!f.soft&&f.phone<30};
+/** Mốc để gọi tên: 50 hình/giây trở lên mắt thấy mượt, dưới 30 thấy giật rõ. */
+function smooth(v){
+  const f=perf(v),off=v.status==='editing'||peek?'disabled':'',b=t=>`<button class="btn" data-measure ${off}>${ic('gauge')}${t}</button>`;
+  if(!f)return `<h3>Độ mượt</h3><p class="dim small" style="margin-bottom:10px">Chưa đo. Máy chơi thử lại các màn, mất 1 đến 2 phút, không dùng Claude.</p>${b('Đo độ mượt')}`;
+  const [k,t]=f.phone>=50?['','Mượt']:f.phone>=30?['wait','Hơi giật']:['bad','Giật'];
+  return `<h3>Độ mượt</h3><p class="row">${f.soft?'':`<span class="chip ${k}">${t}</span>`}<span>Lúc nặng nhất: <b>${f.phone}</b> hình/giây trên điện thoại tầm trung (giả lập), <b>${f.fps}</b> trên máy này. Nặng nhất là màn ${f.level}.</span></p>${f.soft?'<p class="dim small">Trình duyệt chơi thử không dùng được card đồ họa nên máy thật thường mượt hơn số này.</p>':''}<p style="margin-top:10px">${b('Đo lại')}</p>`;
+}
+function panel(p,v,d,m){
+  const want=briefLines(p.brief);
+  return (v?`<h2>${esc(v.title)}</h2><p>${esc(v.pitch)}</p><div class="stats">${canEdit()?`<button class="btn ${m.picked===v.id?'on':''}" data-pick="${v.id}" aria-pressed="${m.picked===v.id}">${STAR}${m.picked===v.id?'Bản được chọn':'Chọn bản này'}</button>`:''}<span class="dots" aria-hidden="true">${(v.palette||[]).slice(0,5).map(c=>`<i style="background:${hex(c)}"></i>`).join('')}</span><span class="stat">${v.dim?esc(v.dim)+', ':''}${m.plays[v.id]||0} lượt chơi</span></div>
+    <dl><div><dt>Điều khiển</dt><dd>${esc(v.howTo)}</dd></div><div><dt>Vật liệu</dt><dd>${esc(v.material)}</dd></div><div><dt>Hình ảnh</dt><dd>${esc(v.visual)}</dd></div><div><dt>Điểm khác</dt><dd>${esc(v.twist)}</dd></div></dl>${api&&live(v)?smooth(v):''}<h3>Ý tưởng màn chơi</h3><ol>${(v.levels||[]).map(l=>`<li>${esc(l)}</li>`).join('')}</ol>`:'')
+    +(want.length?`<h3>Yêu cầu khi tạo</h3><dl>${want.map(([k,t])=>`<div><dt>${k}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`:'')
+    +`<h3>Game gốc</h3><p>${esc(d?.key||p.note)}</p><p><a href="${web(p.url)}" target="_blank" rel="noreferrer">Xem ${esc(p.title)}</a></p><p class="row" style="margin-top:12px"><span class="tag">${esc(m.genre)}</span>${m.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`
+    +(api&&p.status==='error'?'<p style="margin-top:20px"><button class="btn go" data-retry="">Thử lại</button></p>':'')+(api&&(busy(p)||p.versions.some(busy))?'<p style="margin-top:20px"><button class="btn" data-stop>Dừng tạo</button></p>':'');
+}
+// Game luôn thấy màn rộng 390 như điện thoại thật, khung nhỏ hơn thì thu hình lại
+const fit=()=>{const ph=$('phone'),f=ph?.querySelector('iframe');if(!f)return;const k=small.matches||document.fullscreenElement?1:ph.clientWidth/390;
+  f.style.width=ph.clientWidth/k+'px';f.style.height=ph.clientHeight/k+'px';f.style.transform=k===1?'none':`scale(${k})`};
+const sizer=new ResizeObserver(fit);
+
+/* ---- Điều hướng và sự kiện ---- */
+function show(){
+  navbar();const {p,n}=at();if(p)return project(p,n);
+  document.body.classList.remove('playing');shown='';page()==='board'?board():page()==='skill'&&api?skillPage():listing();
+}
+/** Dữ liệu đổi: vẽ lại phần cần, giữ nguyên ô lọc và ván đang chơi. */
+function refresh(){navbar();const {p,n}=at();if(p)project(p,n);else if(page()==='board')board();else results()}
+addEventListener('beforeunload',e=>{if(skill&&dirty())e.preventDefault()});
+addEventListener('hashchange',()=>{if(!at().p)document.body.classList.remove('sheet');const was=$('proj')?.dataset.id;show();if(small.matches||$('proj')?.dataset.id!==was){scrollTo(0,0);$('inset').scrollTo(0,0)};if(!was||$('proj')?.dataset.id!==was)enter()});
+const enter=()=>{const at=$('proj');at?rise(at.children,50):rise(main.querySelectorAll('.head,.seg,.filters,.show,.idea,tbody tr,.empty,.col,.skill>*'))};
+small.addEventListener('change',show);
+$('q').oninput=e=>{look.q=e.target.value;if(at().p||!['home','favorites','board'].includes(page()))location.hash='home';else refresh()};
+const NEED_CF=`<p><b>Cần cài cloudflared một lần</b></p><p class="small">Đây là chương trình miễn phí của Cloudflare. Mở Terminal, chạy lệnh dưới, rồi đóng app và chạy lại start.bat.</p><p class="copy"><code>winget install --id Cloudflare.cloudflared</code></p>`;
+let giving; // {p,v} đang mở hộp chia sẻ
+function shareBox(p,v){giving={p,v};$('qr-name').textContent=v.title;$('qr-out').innerHTML='';$('qr-file').href=`api/projects/${p.id}/export/${v.id}`;$('qr-file').download=v.title+'.html';$('qr').showModal()}
+const code=async url=>{const {default:make}=await import('./lib/qrcode.js'),q=make(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:6,margin:24,scalable:true})};
+$('qr').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.innerHTML=ic('copy')+'Đã chép'}catch{say('Trình duyệt không cho chép, hãy bôi đen link rồi chép')}return}
+  const b=e.target.closest('[data-way]');if(!b)return;const out=$('qr-out'),far=b.dataset.way==='public',{p,v}=giving,mine=()=>giving.v===v&&$('qr').open;
+  $('qr').querySelectorAll('[data-way]').forEach(x=>x.disabled=true);out.innerHTML=`<p class="row"><span class="spin"></span>${far?'Đang mở link, có thể mất 10 đến 20 giây':'Đang tạo mã'}</p>`;
+  try{const {url,until}=await post(`api/projects/${p.id}/share`,{version:v.id,public:far}),svg=await code(url);
+    if(mine())out.innerHTML=`<div id="qr-code">${svg}</div><p class="copy"><code>${esc(url)}</code><button class="btn" type="button" data-copy="${esc(url)}">${ic('copy')}Chép</button></p>${until?`<p class="dim small">Tự tắt lúc ${new Date(until).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}.</p>`:''}`;
+  }catch(x){if(mine())out.innerHTML=/cloudflared, /.test(x.message)?NEED_CF:`<p class="err">${esc(x.message)}</p>`}
+  $('qr').querySelectorAll('[data-way]').forEach(x=>x.disabled=false);out.scrollIntoView({block:'nearest'});
+});
+$('qr-close').onclick=()=>$('qr').close();
+$('qr-off').onclick=()=>post('api/unshare').then(()=>{$('qr-out').innerHTML='<p>Đã tắt mọi link đang chia sẻ.</p>'},x=>say(x.message));
+$('mix-cancel').onclick=()=>$('mix').close();
+$('mix-form').onsubmit=async e=>{e.preventDefault();const {p}=at(),b=$('mix-form').querySelector('.go');b.disabled=true;
+  try{const v=await post(`api/projects/${p.id}/mix`,{play:$('mix-play').value,look:$('mix-look').value,note:$('mix-note').value});if(!p.versions.some(x=>x.id===v.id))p.versions.push(v);$('mix').close();location.hash=`${p.id}-${p.versions.findIndex(x=>x.id===v.id)+1}`}catch(x){$('mix-err').textContent=x.message}b.disabled=false};
+$('ask').innerHTML=Object.entries(BRIEF).map(([k,b])=>`<fieldset><legend>${b.label}${b.one?'':' <span class="dim small">(chọn được nhiều)</span>'}</legend><div class="row">${(b.one?['',...b.options]:b.options).map(o=>`<label class="pick"><input type="${b.one?'radio':'checkbox'}" name="${k}" value="${o}" ${o?'':'checked'}><span>${o||'Để Claude chọn'}</span></label>`).join('')}</div></fieldset>`).join('')
+  +`<fieldset><legend><label for="note">Yêu cầu thêm</label></legend><textarea id="note" maxlength="${NOTE_MAX}" placeholder="Ví dụ: nhân vật là mèo, màu pastel, mỗi màn dưới 30 giây"></textarea></fieldset>`;
+$('new').hidden=!api;$('new').innerHTML=ic('plus')+'<span class="lb">Tạo dự án</span>';$('new').onclick=()=>{$('err').textContent='';$('dlg').showModal()};$('cancel').onclick=()=>$('dlg').close();
+$('f').onsubmit=async e=>{e.preventDefault();const b=$('f').querySelector('.go');b.disabled=true;$('err').textContent='';
+  try{const p=await post('api/projects',{url:$('url').value,brief:{...Object.fromEntries(Object.keys(BRIEF).map(k=>[k,new FormData($('f')).getAll(k).filter(Boolean)])),note:$('note').value}});projects.set(p.id,p);$('f').reset();$('dlg').close();location.hash=p.id}catch(x){$('err').textContent=x.message}b.disabled=false};
+main.addEventListener('input',e=>{if(e.target.id==='text'){const [,id,v]=$('info').dataset.id.split('/');drafts[id+v]=e.target.value}});
+main.addEventListener('keydown',e=>{if(e.target.id==='text'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!$('talk').querySelector('.go').disabled)$('talk').requestSubmit()}});
+main.addEventListener('submit',async e=>{
+  if(e.target.id!=='talk')return;e.preventDefault();const [,id,version]=$('info').dataset.id.split('/'),box=$('text'),text=box.value.trim(),go=$('talk').querySelector('.go');if(!text)return;
+  go.disabled=true;
+  try{await post(`api/projects/${id}/chat`,{version,text});delete drafts[id+version];if(box.isConnected)box.value=''}catch(x){go.disabled=false;say(x.message)}
+});
+main.addEventListener('change',e=>{
+  const {move}=e.target.dataset;if(move)edit(projects.get(move),{stage:e.target.value});
+});
+const press=async e=>{
+  const b=e.target.closest('button');if(!b)return;const D=b.dataset,{p,n}=at();
+  if('stage' in D){look.stage=D.stage;keep();results();return rise($('ideas').querySelectorAll('.show,tbody tr,.empty'))}
+  if(D.view){look.view=D.view;keep();main.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));results();return rise($('ideas').querySelectorAll('.show,tbody tr'))}
+  if('clear' in D){Object.assign(look,{q:'',stage:'',genre:'',tag:''});$('q').value='';keep();return listing()}
+  if(D.fav)return edit(projects.get(D.fav),{favorite:!meta(projects.get(D.fav)).favorite});
+  if(!p)return;
+  const v=p.versions.find(x=>x.id===$('info')?.dataset.id?.split('/')[2]);
+  if('sheet' in D){tab='chat';document.body.classList.toggle('sheet');return project(p,n)}
+  if(D.tab){tab=D.tab;return project(p,n)}
+  if(D.peek){peek=+D.peek===v.current?null:{key:`${p.id}/${v.id}/${v.current}`,n:+D.peek};return project(p,n)}
+  if(D.back)return post(`api/projects/${p.id}/restore`,{version:v.id,n:+D.back}).catch(x=>say(x.message));
+  const go=(path,body)=>{b.disabled=true;return post(`api/projects/${p.id}/${path}`,body).catch(x=>{say(x.message);if(b.isConnected)b.disabled=false})};
+  if('addtune' in D)return go('chat',{version:v.id,tune:true});
+  if('savetune' in D){const values=tweak.v;b.disabled=true;return post(`api/projects/${p.id}/tune`,{version:v.id,values}).catch(x=>say(x.message))}
+  if('resettune' in D){const s=spec(v);send(Object.fromEntries(Object.keys(tweak.v).map(k=>[k,s.find(t=>t.id===k).value])));tweak.v={};$('info').dataset.at='';return side(p,v,p.dna,meta(p))}
+  if('start' in D)return go('start');
+  if(D.idea)return go('idea',{version:D.idea,text:main.querySelector(`[data-wish="${D.idea}"]`).value});
+  if(D.drop)return go('drop',{version:D.drop,dropped:!p.versions.find(x=>x.id===D.drop).dropped});
+  if('mix' in D){const l=p.versions.filter(x=>x.current).map(x=>[x.id,x.title]);$('mix-play').innerHTML=opts(l,v.id);$('mix-look').innerHTML=opts(l,(l.find(x=>x[0]!==v.id))[0]);$('mix-note').value=$('mix-err').textContent='';return $('mix').showModal()}
+  if('phone' in D)return v?.current?shareBox(p,v):say('Bản này chưa làm xong');
+  if('measure' in D)return go('measure',{version:v.id});
+  if(D.useart)return go('art/use',{version:v.id,file:D.useart}).then(x=>{if(x===null){tab='chat';show()}});
+  if('artstop' in D)return go('stop',{version:v.id,art:true});
+  if('halt' in D){b.disabled=true;return post(`api/projects/${p.id}/stop`,{version:v.id}).catch(x=>say(x.message))}
+  if(D.pick)return edit(p,{picked:meta(p).picked===D.pick?'':D.pick});
+  if('full' in D)return $('phone').requestFullscreen?.().catch(()=>{});
+  if('stop' in D||'retry' in D){b.disabled=true;await post(`api/projects/${p.id}/${'stop' in D?'stop':'retry'}`,{version:D.retry}).catch(x=>say(x.message))}
+};
+main.addEventListener('click',press);$('tree').addEventListener('click',press);
+// Màn hẹp thì thanh bên tự thu gọn, trừ khi người dùng đã tự chọn
+const slim=matchMedia('(max-width:1240px)'),fold=()=>document.body.classList.toggle('mini',!small.matches&&(look.mini??slim.matches));
+$('fold').innerHTML=ic('side');$('fold').onclick=()=>{look.mini=!document.body.classList.contains('mini');keep();fold()};slim.addEventListener('change',fold);small.addEventListener('change',fold);fold();
+main.addEventListener('dragstart',e=>{const c=e.target.closest?.('[data-card]');if(c){e.dataTransfer.setData('text/plain',c.dataset.card);e.dataTransfer.effectAllowed='move'}});
+const over=e=>e.target.closest?.('[data-col]');
+main.addEventListener('dragover',e=>{const c=over(e);main.querySelectorAll('.over').forEach(x=>x!==c&&x.classList.remove('over'));if(c){e.preventDefault();c.classList.add('over')}});
+main.addEventListener('drop',e=>{const c=over(e),p=projects.get(e.dataTransfer.getData('text/plain'));if(!c)return;e.preventDefault();c.classList.remove('over');if(p&&meta(p).stage!==c.dataset.col)edit(p,{stage:c.dataset.col})});
+
+if(api)new EventSource('api/events').onmessage=e=>{const p=JSON.parse(e.data);projects.set(p.id,p);refresh()};
+else self.claude?.use?.('db').then(d=>{
+  if(!d)return;db=d;refresh();
+  const bad=e=>say('Không đọc được dữ liệu đã lưu: '+(e?.code||''));
+  d.collection('projects').onSnapshot(s=>{for(const x of s.docs){const p=projects.get(x.id);if(p)p.meta={...meta(p),...x.data()}}refresh()},bad);
+}).catch(()=>{});
+show();enter();
+</script>
+</body>
+</html>

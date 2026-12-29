@@ -1,0 +1,16 @@
+{
+  "name": "gamemorph",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dán link game ref, ra 5 bản game vibe chơi được trên web",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.304",
+    "express": "^5.3.0",
+    "matter-js": "^0.20.0",
+    "playwright-core": "^1.56.0",
+    "three": "^0.188.0"
+  },
+  "engines": { "node": ">=22" }
+}
