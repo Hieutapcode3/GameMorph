@@ -3,7 +3,7 @@ export const BRIEF = {
   dim: { label: 'Dạng hình', one: true, options: ['2D', '3D', 'Có cả 2D và 3D'] },
   art: { label: 'Phong cách art', rule: 'chỉ dùng các phong cách này, chia đều cho 5 bản; bản nào chung phong cách thì vật liệu và màu vẫn phải khác nhau', options: ['Hoạt hình', 'Cắt giấy', 'Low poly', 'Đất nặn', 'Đồ chơi gỗ', 'Pixel', 'Vẽ tay', 'Kẹo bóng', 'Neon', 'Tối giản'] },
   mood: { label: 'Không khí', options: ['Dễ thương', 'Vui nhộn', 'Thư giãn', 'Căng thẳng', 'Bí ẩn', 'Hoành tráng'] },
-  control: { label: 'Kiểu điều khiển muốn có', rule: 'mỗi kiểu phải có ít nhất một bản dùng, các bản còn lại dùng kiểu khác', options: ['Kéo thả', 'Kéo ná', 'Vuốt', 'Vẽ đường', 'Chạm canh nhịp', 'Giữ rồi thả', 'Xoay'] },
+  control: { label: 'Kiểu điều khiển muốn có', rule: 'không áp dụng cho bản reskin; trong 4 bản còn lại, mỗi kiểu có ít nhất một bản dùng, chọn dư thì lấy các kiểu hợp nhất, còn thiếu thì dùng kiểu khác', options: ['Kéo thả', 'Kéo ná', 'Vuốt', 'Vẽ đường', 'Chạm canh nhịp', 'Giữ rồi thả', 'Xoay'] },
   change: { label: 'Mức thay đổi so với game gốc', one: true, options: ['Giữ sát luật chơi', 'Biến tấu vừa', 'Khác hẳn'] },
 };
 export const NOTE_MAX = 1000;

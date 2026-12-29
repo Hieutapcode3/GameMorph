@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { launch } from './playtest.js';
 
-const CODEX = process.env.GM_CODEX || 'codex';
+export const CODEX = process.env.GM_CODEX || 'codex';
 const COUNT = 2;
 const MINUTES = 15;
 const GENERATED = path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), 'generated_images');
@@ -17,10 +17,15 @@ ${kind === 'scene' ? 'Khổ dọc 2:3, phủ kín khung hình, chừa phần gi�
 Không có chữ, logo, khung viền. Không vẽ nhân vật có bản quyền.`;
 
 /** Dùng gói đã đăng nhập trong Codex, nên bỏ key ra để không bị tính tiền vào key. */
-function env() {
+export function env() {
   const e = { ...process.env, NO_COLOR: '1' };
   for (const k of ['OPENAI_API_KEY', 'CODEX_API_KEY', 'FORCE_COLOR']) delete e[k];
   return e;
+}
+
+/** Dừng cả lệnh con: trên Windows, tiến trình mình giữ chỉ là vỏ cmd. */
+export function killTree(child) {
+  if (process.platform === 'win32') spawn('taskkill', ['/pid', String(child.pid), '/t', '/f']); else child.kill();
 }
 
 /** Chạy Codex một lượt, chờ tới khi xong. Lời nhắc đi qua stdin nên không dính dấu nháy của Windows. */
@@ -35,7 +40,7 @@ function runCodex(cwd, text, signal) {
     child.stderr.on('data', add);
     child.stdin.on('error', () => {}); // Codex thoát sớm thì lý do nằm ở log
     child.stdin.end(text);
-    const kill = () => { if (win) spawn('taskkill', ['/pid', String(child.pid), '/t', '/f']); else child.kill(); };
+    const kill = () => killTree(child);
     let late = false;
     const timer = setTimeout(() => { late = true; kill(); }, MINUTES * 60_000);
     signal.addEventListener('abort', kill, { once: true });
@@ -48,10 +53,10 @@ function runCodex(cwd, text, signal) {
     }));
   });
 }
-const NO_CODEX = 'Máy chưa có Codex. Cài bằng lệnh: npm i -g @openai/codex, rồi chạy codex login để đăng nhập tài khoản ChatGPT';
+const NO_CODEX = 'Máy chưa có Codex. Mở mục Cấu hình agent ở thanh bên để cài và đăng nhập tài khoản ChatGPT';
 function why(log) {
   if (/not recognized|command not found/i.test(log) && log.length < 600) return NO_CODEX;
-  if (/not logged in|codex login|401 unauthorized/i.test(log)) return 'Codex chưa đăng nhập. Mở Terminal, chạy codex login rồi thử lại';
+  if (/not logged in|codex login|401 unauthorized/i.test(log)) return 'Codex chưa đăng nhập. Mở mục Cấu hình agent ở thanh bên để đăng nhập rồi thử lại';
   if (/usage limit|rate limit/i.test(log)) return 'Gói ChatGPT của bạn đã hết hạn mức Codex, thử lại sau';
   return `Codex không trả về ảnh nào: ${log.trim().split('\n').filter(Boolean).at(-1)?.slice(0, 200) || 'không có thông báo'}`;
 }

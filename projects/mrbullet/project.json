@@ -146,49 +146,46 @@
     },
     {
       "id": "v2",
-      "title": "Tủ Lạnh Nửa Đêm",
-      "pitch": "Kéo ná bắn viên trân châu qua các khối thạch, hất đám mốc bông ra khỏi kệ tủ lạnh.",
-      "material": "Thạch rau câu. Không vỡ mà lõm, rung rồi tách thành cục nhỏ còn nảy tiếp. Trân châu chạm thạch thì bật mạnh hơn lúc đến, chạm kem thì lún và dừng.",
-      "visual": "3D mềm, bóng mượt, trong mờ như kẹo dẻo. Đèn tủ lạnh trắng mát hắt từ trên, ánh sáng xuyên qua thạch. Mặt cắt tủ dọc, mỗi kệ là một tầng.",
+      "title": "Mèo Thám Tử Đất Nặn",
+      "reskin": true,
+      "dim": "2D",
+      "short": "Giữ, kéo để ngắm",
+      "pitch": "Bản reskin: chơi y như Mr Bullet, khoác áo đất nặn. Mèo thám tử bắn bi, dội tường, thả tạ để tóm lũ chuột trộm.",
+      "material": "Đất nặn. Chuột trúng tạ thì bẹp dí, trúng đạn thì văng ra cục đất. Đạn, tường và đồ rơi chuyển động như game gốc, không nảy hay dính khác đi.",
+      "visual": "Mô hình đất nặn có vân tay, viền cỏ vê tròn, bóng đổ mềm. Phố mái ngói ban ngày, trời xanh ngọc. Nhìn ngang 2D, cả màn vừa một màn hình.",
       "palette": [
-        "#DFF6F3",
-        "#FFB3CF",
-        "#5B2A86",
-        "#FF6B35",
-        "#2D1B45"
+        "#8FD6CF",
+        "#2E5A68",
+        "#F28C3A",
+        "#E8364F",
+        "#2B2A3A"
       ],
-      "control": "Kéo ná: chạm viên trân châu, kéo lùi để chọn hướng và lực, thả ra để bắn. Đường bay cong hiện bằng chấm tròn.",
-      "howTo": "Kéo lùi viên trân châu rồi thả, cho nó nảy trên thạch và hất hết mốc bông xuống.",
-      "twist": "Mỗi cú nảy trên thạch làm trân châu nhanh và to hơn, tối đa ba nấc. Đường vòng nhiều nảy lại mạnh hơn đường thẳng.",
+      "control": "Một ngón tay: giữ và kéo để xoay hướng ngắm, thả ra để bắn.",
+      "howTo": "Giữ và kéo để ngắm theo tia laser, thả tay để bắn. Tóm hết chuột bằng càng ít đạn càng nhiều sao.",
+      "twist": "Không đổi luật nào so với game gốc: laser báo trước đường nảy, đạn vàng tính sao, cắt dây, thùng nổ, giải cứu, canh thời điểm, lựu đạn. Chỉ thay hình và tiếng.",
       "levels": [
-        "Một cục mốc bông đứng sát mép kệ, có 5 viên, chạm nhẹ là rơi.",
-        "Mốc ở kệ trên, phải nảy lên từ khối thạch dâu bên dưới.",
-        "Khối thạch lớn đỡ một hộp sữa, bắn tách thạch để hộp đổ vào hai cục mốc.",
-        "Hũ kem hút dính đạn nằm giữa đường, phải bắn vòng qua phía trên.",
-        "Cục mốc nặng chỉ bị hất khi trân châu đã nảy đủ hai lần.",
-        "Ba kệ, ba cục mốc và một ly thạch cao, bắn đúng chỗ thì cả ly nghiêng và quét sạch."
+        "Một con chuột đứng ngay trước mặt, bắn thẳng là trúng.",
+        "Chuột núp sau tường, cho đạn nảy trần để vòng xuống.",
+        "Bắn đứt dây cho quả tạ rơi trúng chuột.",
+        "Đẩy tảng đá trên bệ lăn đè hai con chuột.",
+        "Ba thùng sơn nổ lây nhau, dọn ba con chuột bằng một viên.",
+        "Vịt con bị trói giữa hai con chuột, bắn trúng vịt là thua.",
+        "Cửa trượt lên xuống, canh lúc mở mới thả tay.",
+        "Lựu đạn bay cong qua tường, kích nổ thùng sơn phía sau."
       ],
-      "sound": "Tiếng 'boing' trầm, ướt, cao dần theo mỗi nấc nảy. Thạch tách nghe 'bụp' mềm. Nền là tiếng tủ lạnh ù rất nhỏ, mốc rơi kêu 'phụt'.",
+      "sound": "Súng kêu \"póc\", đạn dội tường lên dần từng nốt. Chuột bẹp nghe \"bẹt\" trầm kèm tiếng chít, thùng sơn nổ ục rồi vụn đất rơi lộp bộp.",
       "status": "ready",
       "note": "",
-      "usage": {
-        "input": 160621,
-        "cached": 731388,
-        "output": 133901,
-        "usd": 4.11
-      },
-      "seconds": 1230,
       "problems": [],
-      "short": "Kéo ná",
       "history": [
         {
           "n": 1,
-          "label": "Bản đầu tiên",
+          "label": "Tủ Lạnh Nửa Đêm: Bản đầu tiên",
           "at": "2026-12-28T07:45:42.438Z"
         },
         {
           "n": 2,
-          "label": "Cập nhật từ file trong thư mục",
+          "label": "Tủ Lạnh Nửa Đêm: Cập nhật từ file trong thư mục",
           "at": "2026-12-28T08:16:14.439Z",
           "tune": [
             {
@@ -252,9 +249,82 @@
               "value": "#ffffff"
             }
           ]
+        },
+        {
+          "n": 3,
+          "label": "Mèo Thám Tử Đất Nặn, bản reskin",
+          "at": "2026-12-29T03:39:33.770Z",
+          "tune": [
+            {
+              "id": "speed",
+              "label": "Tốc độ đạn",
+              "min": 500,
+              "max": 1400,
+              "step": 50,
+              "value": 900
+            },
+            {
+              "id": "gravity",
+              "label": "Trọng lực (đồ rơi nhanh hay chậm)",
+              "min": 0.7,
+              "max": 1.3,
+              "step": 0.1,
+              "value": 1.1
+            },
+            {
+              "id": "bounces",
+              "label": "Số lần đạn được nảy",
+              "min": 2,
+              "max": 10,
+              "step": 1,
+              "value": 5
+            },
+            {
+              "id": "laser",
+              "label": "Laser báo trước mấy lần nảy (ít thì khó)",
+              "min": 0,
+              "max": 3,
+              "step": 1,
+              "value": 1
+            },
+            {
+              "id": "blast",
+              "label": "Tầm nổ của thùng sơn và lựu đạn",
+              "min": 80,
+              "max": 115,
+              "step": 5,
+              "value": 85
+            },
+            {
+              "id": "fx",
+              "label": "Độ mạnh hiệu ứng (rung, vụn đất)",
+              "min": 0,
+              "max": 2,
+              "step": 0.1,
+              "value": 1
+            },
+            {
+              "id": "sky",
+              "label": "Màu trời",
+              "color": true,
+              "value": "#8fd6cf"
+            },
+            {
+              "id": "soil",
+              "label": "Màu đất nặn của tường và nền",
+              "color": true,
+              "value": "#2e5a68"
+            }
+          ],
+          "skill": 2,
+          "perf": {
+            "fps": 99,
+            "phone": 100,
+            "level": 1
+          }
         }
       ],
-      "current": 2
+      "current": 3
     },
     {
       "id": "v3",
@@ -611,9 +681,11 @@
     "favorite": false,
     "picked": "",
     "plays": {
-      "v1": 2,
-      "v2": 1,
-      "v3": 1
+      "v1": 5,
+      "v3": 2,
+      "v5": 2,
+      "v4": 2,
+      "v2": 2
     }
   }
 }

@@ -2,10 +2,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import express from 'express';
 import { ROOT, PROJECTS, PORT, GAME_PORT } from './config.js';
-import { projects, loadProjects, createProject, plan, build, stop, subscribe, isBusy, updateMeta, chat, restore, historyFile, dropIdea, changeIdea, startBuild, mix, saveTune, measure, exportGame, drawArt, useArt } from './pipeline.js';
+import { projects, loadProjects, createProject, plan, build, stop, subscribe, isBusy, updateMeta, chat, restore, historyFile, dropIdea, changeIdea, startBuild, mix, saveTune, measure, exportGame, drawArt, useArt, inUse } from './pipeline.js';
 import { cleanMeta } from './meta.js';
 import { TUNE_BRIDGE } from './tune.js';
 import { readSkill, readSkillVersion, saveSkill } from './skill.js';
+import { agents, act, cancel, sendCode } from './agents.js';
 import { share, sharePublic, unshare } from './share.js';
 
 await loadProjects();
@@ -122,6 +123,19 @@ const skill = (fn) => async (req, res) => { try { res.json(await fn(req)); } cat
 app.get('/api/skill', skill(readSkill));
 app.get('/api/skill/:n', skill(async (req) => ({ text: await readSkillVersion(Number(req.params.n)) })));
 app.post('/api/skill', skill((req) => saveSkill(req.body)));
+app.get('/api/agents', skill((req) => agents(req.query.fresh === '1')));
+app.post('/api/agents/:id/:action', (req, res) => {
+  const { id, action } = req.params;
+  try {
+    if (action === 'cancel') cancel(id);
+    else if (action === 'code') sendCode(id, req.body?.code);
+    else {
+      if (action !== 'install' && inUse(id)) throw new Error(`${id === 'codex' ? 'Codex đang vẽ hình' : 'Claude đang làm game'}, chờ xong hoặc bấm dừng rồi mới đổi tài khoản`);
+      void act(id, action);
+    }
+    res.sendStatus(202);
+  } catch (e) { res.status(400).json({ error: e.message }); }
+});
 app.get('/api/events', (req, res) => {
   res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' });
   res.write(': ok\n\n');

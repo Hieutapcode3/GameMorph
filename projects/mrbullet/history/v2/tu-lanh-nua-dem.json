@@ -1,0 +1,125 @@
+{
+  "id": "v2",
+  "title": "Tủ Lạnh Nửa Đêm",
+  "pitch": "Kéo ná bắn viên trân châu qua các khối thạch, hất đám mốc bông ra khỏi kệ tủ lạnh.",
+  "material": "Thạch rau câu. Không vỡ mà lõm, rung rồi tách thành cục nhỏ còn nảy tiếp. Trân châu chạm thạch thì bật mạnh hơn lúc đến, chạm kem thì lún và dừng.",
+  "visual": "3D mềm, bóng mượt, trong mờ như kẹo dẻo. Đèn tủ lạnh trắng mát hắt từ trên, ánh sáng xuyên qua thạch. Mặt cắt tủ dọc, mỗi kệ là một tầng.",
+  "palette": [
+    "#DFF6F3",
+    "#FFB3CF",
+    "#5B2A86",
+    "#FF6B35",
+    "#2D1B45"
+  ],
+  "control": "Kéo ná: chạm viên trân châu, kéo lùi để chọn hướng và lực, thả ra để bắn. Đường bay cong hiện bằng chấm tròn.",
+  "howTo": "Kéo lùi viên trân châu rồi thả, cho nó nảy trên thạch và hất hết mốc bông xuống.",
+  "twist": "Mỗi cú nảy trên thạch làm trân châu nhanh và to hơn, tối đa ba nấc. Đường vòng nhiều nảy lại mạnh hơn đường thẳng.",
+  "levels": [
+    "Một cục mốc bông đứng sát mép kệ, có 5 viên, chạm nhẹ là rơi.",
+    "Mốc ở kệ trên, phải nảy lên từ khối thạch dâu bên dưới.",
+    "Khối thạch lớn đỡ một hộp sữa, bắn tách thạch để hộp đổ vào hai cục mốc.",
+    "Hũ kem hút dính đạn nằm giữa đường, phải bắn vòng qua phía trên.",
+    "Cục mốc nặng chỉ bị hất khi trân châu đã nảy đủ hai lần.",
+    "Ba kệ, ba cục mốc và một ly thạch cao, bắn đúng chỗ thì cả ly nghiêng và quét sạch."
+  ],
+  "sound": "Tiếng 'boing' trầm, ướt, cao dần theo mỗi nấc nảy. Thạch tách nghe 'bụp' mềm. Nền là tiếng tủ lạnh ù rất nhỏ, mốc rơi kêu 'phụt'.",
+  "status": "ready",
+  "note": "",
+  "usage": {
+    "input": 160621,
+    "cached": 731388,
+    "output": 133901,
+    "usd": 4.11
+  },
+  "seconds": 1230,
+  "problems": [],
+  "short": "Kéo ná",
+  "history": [
+    {
+      "n": 1,
+      "label": "Bản đầu tiên",
+      "at": "2026-12-28T07:45:42.438Z"
+    },
+    {
+      "n": 2,
+      "label": "Cập nhật từ file trong thư mục",
+      "at": "2026-12-28T08:16:14.439Z",
+      "tune": [
+        {
+          "id": "pace",
+          "label": "Nhịp game (nhanh hay chậm)",
+          "min": 0.6,
+          "max": 1.5,
+          "step": 0.05,
+          "value": 1
+        },
+        {
+          "id": "boost",
+          "label": "Độ bật của thạch",
+          "min": 1.1,
+          "max": 1.34,
+          "step": 0.02,
+          "value": 1.22
+        },
+        {
+          "id": "pearl",
+          "label": "Cỡ viên trân châu",
+          "min": 9,
+          "max": 13,
+          "step": 0.5,
+          "value": 11
+        },
+        {
+          "id": "aimLen",
+          "label": "Độ dài đường ngắm (ngắn là khó)",
+          "min": 6,
+          "max": 45,
+          "step": 1,
+          "value": 30
+        },
+        {
+          "id": "wobble",
+          "label": "Độ rung lắc của thạch",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "value": 1
+        },
+        {
+          "id": "fx",
+          "label": "Độ mạnh hiệu ứng (rung, tia, bụi)",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "value": 1
+        },
+        {
+          "id": "jelly",
+          "label": "Màu thạch chính",
+          "color": true,
+          "value": "#ff9dc3"
+        },
+        {
+          "id": "lamp",
+          "label": "Màu ánh đèn tủ",
+          "color": true,
+          "value": "#ffffff"
+        }
+      ]
+    }
+  ],
+  "current": 2,
+  "chat": [
+    {
+      "from": "user",
+      "text": "agent check",
+      "at": "2026-12-29T03:20:48.927Z"
+    },
+    {
+      "from": "claude",
+      "text": "Mình đây, sẵn sàng làm tiếp \"Tủ Lạnh Nửa Đêm\"; mình chưa sửa gì nên người chơi chưa thấy gì khác. Bạn muốn chỉnh hay kiểm tra phần nào, ví dụ cảm giác kéo ná, độ nảy của thạch hay một màn cụ thể?",
+      "at": "2026-12-29T03:20:54.404Z"
+    }
+  ],
+  "chatSession": "f8d50484-0b2a-45ae-88a3-45330857347d"
+}

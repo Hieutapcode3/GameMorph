@@ -11,7 +11,8 @@ import { readTune, writeTune } from './tune.js';
 import { cleanBrief } from './web/brief.js';
 import { oneFile } from './export.js';
 import { worstSecond } from './playtest.js';
-import { planPrompt, buildPrompt, dimOf } from './prompts.js';
+import { publicProject } from './publish.js';
+import { planPrompt, ideaPrompt, buildPrompt, dimOf } from './prompts.js';
 
 test('Claude chỉ đụng được file trong thư mục game', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gm-'));
@@ -82,6 +83,18 @@ test('mong muốn khi tạo dự án được kiểm tra và đi vào lời nh�
   assert.ok(buildPrompt({ rules: [] }, d, b).includes('có mèo'));
 });
 
+test('bản reskin giữ luật và điều khiển của game gốc, bản khác thì không', () => {
+  const dna = { key: 'K', rules: [], control: 'DK-GOC', camera: 'CAM', pace: 'NHIP', unsure: [] };
+  const d = { palette: [], levels: [] }, brief = { change: ['Khác hẳn'] };
+  assert.ok(planPrompt([], brief).includes('Hướng đầu tiên là bản reskin'));
+  for (const make of [(x) => buildPrompt(dna, x, brief), (x) => ideaPrompt(dna, brief, x, [], '')]) {
+    assert.ok(make({ ...d, reskin: true }).includes('DK-GOC'));
+    assert.ok(!make(d).includes('DK-GOC'));
+  }
+  assert.ok(!buildPrompt(dna, { ...d, reskin: true }, brief).includes('Khác hẳn'));
+  assert.ok(buildPrompt(dna, d, brief).includes('Khác hẳn'));
+});
+
 test('bảng chỉnh nhanh: đọc, ghi giá trị trong khoảng, từ chối giá trị lạ', () => {
   const html = '<script type="application/json" id="tune">[{"id":"speed","label":"Tốc độ </b>","min":1,"max":9,"step":1,"value":4},{"id":"sky","label":"Nền","color":true,"value":"#112233"}]</script><script>var a="$&"</script>';
   const { html: out, changed } = writeTune(html, { speed: 7, sky: '#112233' });
@@ -109,6 +122,15 @@ test('gói game thành một file: đủ thư viện, đủ hình, cấm mạng,
   assert.equal(out.split('data:image/webp;base64,aGluaA==').length, 3);
   assert.match(await oneFile(page('').replace('i.src', "import('./lib/three.module.js');i.src"), dir), /importmap">{"imports":{"gm-three-core"/);
   await assert.rejects(oneFile('<script src="lib/khac.js"></script>', dir), /lib\/khac\.js/);
+});
+
+test('trang công khai chỉ có bản chơi được, không có chat, ghi chú hay lượt chơi', () => {
+  const v = { id: 'v1', title: 'A', status: 'editing', current: 2, note: 'MAT', chat: [{ text: 'MAT' }], history: [{ label: 'MAT' }], chatSession: 'MAT', mix: { note: 'MAT' }, art: { text: 'MAT' } };
+  const p = { id: 'p1', title: 'P', url: 'https://x.vn/', createdAt: '2026-01-01', note: 'MAT', brief: { note: 'MAT' }, dna: { key: 'K', unsure: ['MAT'] }, meta: { plays: { MAT: 1 } }, versions: [v, { ...v, id: 'v2', status: 'error' }, { id: 'v3', status: 'ready' }] };
+  const out = publicProject(p);
+  assert.ok(!JSON.stringify(out).includes('MAT'));
+  assert.deepEqual(out.versions, [{ id: 'v1', title: 'A', status: 'ready' }]);
+  assert.equal(out.dna.key, 'K');
 });
 
 test('độ mượt lấy theo giây tệ nhất', () => {

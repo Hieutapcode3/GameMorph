@@ -1,6 +1,6 @@
 [
  {
-  "id": "mr-bullet",
+  "id": "mrbullet",
   "url": "https://play.google.com/store/apps/details?id=com.lionstudios.mrbullet&hl=vi",
   "title": "Mr Bullet - Spy Puzzles",
   "createdAt": "2026-12-28T05:10:00.000Z",
@@ -8,6 +8,17 @@
   "note": "",
   "dna": {
    "key": "Người chơi ngắm rồi bắn một phát để thấy đạn nảy tường, đồ vật đổ sập dây chuyền trúng mục tiêu, và căng vì số đạn rất ít."
+  },
+  "meta": {
+   "stage": "prototype",
+   "genre": "Giải đố",
+   "tags": [
+    "vật lý",
+    "ngắm bắn",
+    "nảy tường",
+    "phản ứng dây chuyền"
+   ],
+   "picked": ""
   },
   "versions": [
    {
@@ -24,6 +35,7 @@
      "#FF5A7A",
      "#FFF6E0"
     ],
+    "control": "Giữ và kéo ở bất kỳ đâu để xoay tia ngắm, thả tay để bắn. Kéo về sát chân đèn thì hủy phát bắn.",
     "howTo": "Giữ và kéo để xoay tia sáng, thả tay để bắn vỡ hết bình tối.",
     "twist": "Bi đi qua kính màu thì đổi sang màu đó. Bình có màu chỉ vỡ khi bi cùng màu chạm vào, nên phải chọn cả đường đi lẫn màu.",
     "levels": [
@@ -34,35 +46,40 @@
      "Tấm kính dày cần chạm hai lần: lần đầu nứt, lần sau mở đường tới bình.",
      "Hai bình khác màu và một lăng kính tách bi làm đôi, giải được bằng đúng một viên."
     ],
-    "status": "ready",
-    "control": "Giữ và kéo ở bất kỳ đâu để xoay tia ngắm, thả tay để bắn. Kéo về sát chân đèn thì hủy phát bắn."
+    "sound": "Tiếng 'tinh' trong và cao khi nảy, mỗi lần nảy lên một nốt. Khi vỡ là tiếng loảng xoảng ngắn, rồi mảnh rơi lách tách và một hợp âm chuông ngân.",
+    "status": "ready"
    },
    {
     "id": "v2",
-    "title": "Tủ Lạnh Nửa Đêm",
-    "short": "Kéo ná",
-    "pitch": "Kéo ná bắn viên trân châu qua các khối thạch, hất đám mốc bông ra khỏi kệ tủ lạnh.",
-    "material": "Thạch rau câu. Không vỡ mà lõm, rung rồi tách thành cục nhỏ còn nảy tiếp. Trân châu chạm thạch thì bật mạnh hơn lúc đến, chạm kem thì lún và dừng.",
-    "visual": "3D mềm, bóng mượt, trong mờ như kẹo dẻo. Đèn tủ lạnh trắng mát hắt từ trên, ánh sáng xuyên qua thạch. Mặt cắt tủ dọc, mỗi kệ là một tầng.",
+    "title": "Mèo Thám Tử Đất Nặn",
+    "reskin": true,
+    "dim": "2D",
+    "short": "Giữ, kéo để ngắm",
+    "pitch": "Bản reskin: chơi y như Mr Bullet, khoác áo đất nặn. Mèo thám tử bắn bi, dội tường, thả tạ để tóm lũ chuột trộm.",
+    "material": "Đất nặn. Chuột trúng tạ thì bẹp dí, trúng đạn thì văng ra cục đất. Đạn, tường và đồ rơi chuyển động như game gốc, không nảy hay dính khác đi.",
+    "visual": "Mô hình đất nặn có vân tay, viền cỏ vê tròn, bóng đổ mềm. Phố mái ngói ban ngày, trời xanh ngọc. Nhìn ngang 2D, cả màn vừa một màn hình.",
     "palette": [
-     "#DFF6F3",
-     "#FFB3CF",
-     "#5B2A86",
-     "#FF6B35",
-     "#2D1B45"
+     "#8FD6CF",
+     "#2E5A68",
+     "#F28C3A",
+     "#E8364F",
+     "#2B2A3A"
     ],
-    "howTo": "Kéo lùi viên trân châu rồi thả, cho nó nảy trên thạch và hất hết mốc bông xuống.",
-    "twist": "Mỗi cú nảy trên thạch làm trân châu nhanh và to hơn, tối đa ba nấc. Đường vòng nhiều nảy lại mạnh hơn đường thẳng.",
+    "control": "Một ngón tay: giữ và kéo để xoay hướng ngắm, thả ra để bắn.",
+    "howTo": "Giữ và kéo để ngắm theo tia laser, thả tay để bắn. Tóm hết chuột bằng càng ít đạn càng nhiều sao.",
+    "twist": "Không đổi luật nào so với game gốc: laser báo trước đường nảy, đạn vàng tính sao, cắt dây, thùng nổ, giải cứu, canh thời điểm, lựu đạn. Chỉ thay hình và tiếng.",
     "levels": [
-     "Một cục mốc bông đứng sát mép kệ, có 5 viên, chạm nhẹ là rơi.",
-     "Mốc ở kệ trên, phải nảy lên từ khối thạch dâu bên dưới.",
-     "Khối thạch lớn đỡ một hộp sữa, bắn tách thạch để hộp đổ vào hai cục mốc.",
-     "Hũ kem hút dính đạn nằm giữa đường, phải bắn vòng qua phía trên.",
-     "Cục mốc nặng chỉ bị hất khi trân châu đã nảy đủ hai lần.",
-     "Ba kệ, ba cục mốc và một ly thạch cao, bắn đúng chỗ thì cả ly nghiêng và quét sạch."
+     "Một con chuột đứng ngay trước mặt, bắn thẳng là trúng.",
+     "Chuột núp sau tường, cho đạn nảy trần để vòng xuống.",
+     "Bắn đứt dây cho quả tạ rơi trúng chuột.",
+     "Đẩy tảng đá trên bệ lăn đè hai con chuột.",
+     "Ba thùng sơn nổ lây nhau, dọn ba con chuột bằng một viên.",
+     "Vịt con bị trói giữa hai con chuột, bắn trúng vịt là thua.",
+     "Cửa trượt lên xuống, canh lúc mở mới thả tay.",
+     "Lựu đạn bay cong qua tường, kích nổ thùng sơn phía sau."
     ],
-    "status": "ready",
-    "control": "Kéo ná: chạm viên trân châu, kéo lùi để chọn hướng và lực, thả ra để bắn. Đường bay cong hiện bằng chấm tròn."
+    "sound": "Súng kêu \"póc\", đạn dội tường lên dần từng nốt. Chuột bẹp nghe \"bẹt\" trầm kèm tiếng chít, thùng sơn nổ ục rồi vụn đất rơi lộp bộp.",
+    "status": "ready"
    },
    {
     "id": "v3",
@@ -78,6 +95,7 @@
      "#F2A20C",
      "#3A2A20"
     ],
+    "control": "Vẽ một nét liền từ mũi máy bay. Thả tay thì máy bay bay theo nét, hết nét thì lao thẳng theo hướng cuối. Chiều dài nét có hạn theo thanh mực.",
     "howTo": "Vẽ một nét từ mũi máy bay, thả tay để nó bay theo và quật đổ quái giấy.",
     "twist": "Mực dùng chung cho cả màn thay cho số đạn. Nét càng ngắn càng dư mực và càng nhiều sao, nên hãy để cảnh đổ làm hộ.",
     "levels": [
@@ -88,8 +106,8 @@
      "Dãy cây bìa đứng như domino, xô cây đầu để cây cuối đè quái ở xa.",
      "Quạt giấy thổi lệch hướng bay, cần một nét ngắn vừa cắt chỉ vừa xô phông màn."
     ],
-    "status": "ready",
-    "control": "Vẽ một nét liền từ mũi máy bay. Thả tay thì máy bay bay theo nét, hết nét thì lao thẳng theo hướng cuối. Chiều dài nét có hạn theo thanh mực."
+    "sound": "Tiếng bút sột soạt khi vẽ, tiếng 'vút' nhẹ khi bay. Giấy rách nghe 'roẹt', bìa đổ nghe 'phạch'. Thắng màn có tiếng vỗ tay nhỏ.",
+    "status": "ready"
    },
    {
     "id": "v4",
@@ -105,6 +123,7 @@
      "#FF6A1A",
      "#F3EAD3"
     ],
+    "control": "Một chạm canh nhịp. Nòng tự lắc qua lại đều đặn, chạm bất kỳ đâu để bắn theo hướng lúc đó.",
     "howTo": "Nhìn nòng lắc qua lại, chạm màn hình đúng lúc để bắn bi trúng cục rỉ.",
     "twist": "Mỗi phát trúng bánh răng làm cả tháp quay sang một nấc: tường, cửa và vật treo đổi chỗ. Phát trước dọn đường cho phát sau.",
     "levels": [
@@ -115,8 +134,8 @@
      "Quả lắc đi ngang che mục tiêu, phải canh cả nòng lẫn quả lắc.",
      "Một viên bi quay ba bánh răng, thả tạ, rung chuông lớn và rũ sạch mọi cục rỉ."
     ],
-    "status": "ready",
-    "control": "Một chạm canh nhịp. Nòng tự lắc qua lại đều đặn, chạm bất kỳ đâu để bắn theo hướng lúc đó."
+    "sound": "Tiếng tích tắc theo đúng nhịp nòng để người chơi canh bằng tai. Bi nảy nghe 'keng' vang dài, ốc rơi leng keng. Thắng màn là một hồi chuông trầm.",
+    "status": "ready"
    },
    {
     "id": "v5",
@@ -132,6 +151,7 @@
      "#E4402F",
      "#3B2314"
     ],
+    "control": "Chạm từng thanh chắn để xoay 45 độ, xếp xong thì chạm nút búng. Hướng búng cố định, vạch phấn chỉ hiện tới lần nảy thứ hai.",
     "howTo": "Chạm các thanh gỗ để xoay hướng nảy, rồi chạm nút búng cho bi hất hết ky khỏi bàn.",
     "twist": "Ky đổ không biến mất mà lăn tiếp và hất được ky khác. Bi mất đà dần, nên phải xếp đường nảy ngắn và để ky tự hất nhau.",
     "levels": [
@@ -142,19 +162,9 @@
      "Vệt mùn cưa làm bi chậm hẳn, phải chọn đường ít nảy hơn.",
      "Năm thanh chắn và một bập bênh phóng bi thứ hai, dọn sạch bàn trong một lần búng."
     ],
-    "status": "ready",
-    "control": "Chạm từng thanh chắn để xoay 45 độ, xếp xong thì chạm nút búng. Hướng búng cố định, vạch phấn chỉ hiện tới lần nảy thứ hai."
+    "sound": "Tiếng 'cốc' khô, trầm dần khi bi mất đà. Bi lăn rì rì trên mặt gỗ, thanh chắn xoay kêu 'cạch'. Ky rơi khỏi bàn nghe lộc cộc xa dần.",
+    "status": "ready"
    }
-  ],
-  "meta": {
-   "stage": "prototype",
-   "genre": "Giải đố",
-   "tags": [
-    "vật lý",
-    "ngắm bắn",
-    "nảy tường",
-    "phản ứng dây chuyền"
-   ]
-  }
+  ]
  }
 ]

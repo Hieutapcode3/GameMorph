@@ -3,12 +3,12 @@
 Dán link một game, Claude trên máy bạn viết ra 5 bản game web chơi được.
 
 ## Chạy trên Windows
-1. Cần Node.js 22 trở lên, Edge hoặc Chrome, và Claude Code đã đăng nhập (gõ `claude` trong Terminal thấy vào được là ổn).
+1. Cần Node.js 22 trở lên, Edge hoặc Chrome, và tài khoản Claude. Đăng nhập ngay trong app, ở mục Cấu hình agent.
 2. Bấm đúp `start.bat`. Lần đầu máy sẽ tải thư viện.
 3. Trang mở ở http://localhost:7070. Dự án Mr Bullet đã có sẵn 5 bản.
 
 ## Trong thư mục có gì
-- `web/`: trang web. Chạy bằng app thì hiện các dự án trong `projects/` và có nút Tạo dự án: dán link, rồi chọn 2D hoặc 3D, phong cách art, không khí, kiểu điều khiển, mức thay đổi (sửa danh sách trong `web/brief.js`). Đưa cả thư mục lên hosting tĩnh thì hiện các dự án trong `web/projects.json`, chỉ xem và chơi.
+- `web/`: trang web. Chạy bằng app thì hiện các dự án trong `projects/` và có nút Tạo dự án: dán link, rồi chọn 2D hoặc 3D, phong cách art, không khí, kiểu điều khiển, mức thay đổi (sửa danh sách trong `web/brief.js`). Đưa cả thư mục lên hosting tĩnh thì hiện các dự án trong `web/projects.json`, chỉ xem và chơi. Trước khi đưa lên, bấm đúp `cap-nhat-web.bat` (code ở `publish.js`) để chép mọi bản chơi được từ `projects/` sang `web/`.
 - `web/filter.js`: giai đoạn, thể loại, lọc và tìm kiếm. `meta.js`: kiểm tra dữ liệu trước khi lưu.
 - `tune.js`: bảng chỉnh nhanh. `share.js`: link chia sẻ. `export.js`: gói game thành một file. `art.js`: nhờ Codex vẽ hình. `web/lib/qrcode.js`: thư viện vẽ mã QR (MIT).
 - Bố cục theo mẫu dashboard-01 và sidebar-08 của shadcn/ui: thanh bên chứa dự án và các bản, khung điện thoại trên nền lấy từ ảnh game, bảng chỉnh bên phải. Viết bằng CSS thường trong `web/index.html`. Biểu tượng của Lucide (giấy phép ở `web/lib/lucide-LICENSE.txt`).
@@ -19,7 +19,7 @@ Dán link một game, Claude trên máy bạn viết ra 5 bản game web chơi �
 Tab Skill là cẩm nang `vibe-web-game` mà Claude đọc trước mỗi lần lên ý tưởng, viết và sửa game. Sửa ngay trên web, nạp file SKILL.md, hoặc sửa thẳng `skills/vibe-web-game/SKILL.md`. Mỗi lần lưu là một bản, mở lại được bản cũ. Lịch sử từng game ghi rõ mốc đó làm với skill bản nào.
 
 ## Duyệt ý tưởng
-Dán link xong, Claude lên 5 ý tưởng và dừng lại chờ bạn. Đổi hoặc bỏ từng ý tưởng, rồi bấm viết game.
+Dán link xong, Claude lên 5 ý tưởng và dừng lại chờ bạn. Ý tưởng đầu là bản reskin: giữ nguyên luật chơi và điều khiển của game gốc, chỉ đổi visual và art. Bốn ý tưởng còn lại khác hẳn. Đổi hoặc bỏ từng ý tưởng, rồi bấm viết game.
 
 ## Tinh chỉnh, điện thoại, lai bản
 - Tab Tinh chỉnh: kéo thanh trượt là game đổi ngay, bấm lưu để thành mốc mới. Không dùng Claude.
@@ -36,7 +36,10 @@ Nút Chia sẻ dưới khung game có ba cách:
 Mỗi lần chơi thử, máy ghi số khung hình mỗi giây ở lúc nặng nhất, trên máy này và khi giả lập điện thoại tầm trung. Bản cũ chưa có số thì bấm Đo độ mượt ở tab Tổng quan.
 
 ## Hình do AI vẽ
-Tab Hình nhờ Codex vẽ 2 hình, bạn chọn một rồi Claude đưa vào game. Dùng gói ChatGPT, không dùng API key. Cần cài một lần: `npm i -g @openai/codex`, rồi `codex login`.
+Tab Hình nhờ Codex vẽ 2 hình, bạn chọn một rồi Claude đưa vào game. Dùng gói ChatGPT, không dùng API key. Cài và đăng nhập Codex ở mục Cấu hình agent.
+
+## Cấu hình agent
+Mục Cấu hình agent ở thanh bên cho biết máy đã có Claude CLI và Codex CLI chưa, đang dùng tài khoản nào, và có nút cài, đăng nhập, chuyển tài khoản, đăng xuất. App viết game bằng bản Claude đi kèm, dùng chung phiên đăng nhập với Claude CLI trên máy, nên đăng xuất ở đây là đăng xuất cả máy. Code ở `agents.js`.
 
 ## Chat và lịch sử
 Mở một bản, chọn tab Chat rồi nhắn điều muốn đổi. Claude sửa, chơi thử mọi màn, đạt thì game tự cập nhật thành mốc mới, không đạt thì game giữ nguyên. Tab Lịch sử để xem và quay về mốc cũ.

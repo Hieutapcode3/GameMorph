@@ -36,6 +36,15 @@ Key là khoảnh khắc người chơi muốn lặp lại ngay. Viết nó thàn
 
 **Khi có game tham khảo:** hỏi "họ thích *cái gì* ở game đó": độ nặng khi rơi, góc camera, nhịp chơi? Lấy nguyên lý đó. Không chép nhân vật, màn chơi, logo hay hình ảnh.
 
+**Khi làm 5 bản từ một game tham khảo:** luôn có đúng 1 bản *reskin*, 4 bản còn lại đổi vật liệu, hình ảnh và điều khiển cho khác hẳn nhau.
+
+Bản reskin là game gốc mặc áo mới:
+- *Giữ y hệt:* luật chơi, điều khiển, góc camera, nhịp chơi, cách thắng thua, cách tính điểm, các loại thử thách.
+- *Chỉ đổi:* thế giới, nhân vật, vật liệu, màu, hiệu ứng, âm thanh. Vật liệu mới không được làm vật bay, nảy hay rơi khác đi.
+- Không thêm luật mới, kể cả khi nghĩ ra ý hay. Ý đó để dành cho 4 bản kia.
+- Nhân vật và màn chơi vẫn tự thiết kế, không chép.
+- *Tự kiểm tra:* người đã quen game gốc cầm vào là chơi được ngay, không phải học lại gì.
+
 ---
 
 ## 2. Phát triển từ key
@@ -230,6 +239,7 @@ Mở game thật, để nó chạy bình thường, chơi bằng thao tác thậ
 **Key và nhịp**
 - [ ] Nói được key trong một câu, và màn 1 cho thấy nó trong 10 giây đầu
 - [ ] Mọi tính năng đều phục vụ key
+- [ ] Trong 5 bản làm từ game tham khảo có 1 bản reskin, luật và điều khiển giống hệt game gốc
 - [ ] Màn nào cũng thắng được, và khó dần có chỗ nghỉ
 
 **Cảm giác**

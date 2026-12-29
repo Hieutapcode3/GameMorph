@@ -138,7 +138,7 @@ export async function createProject(rawUrl, wishes) {
   return p;
 }
 
-const explain = (e, signal) => (signal.aborted ? 'Đã dừng.' : String(e.message || e).slice(0, 400));
+const explain = (e, signal) => (signal.aborted ? 'Đã dừng.' : /not logged in|please run \/login/i.test(e.message) ? 'Claude chưa đăng nhập. Mở mục Cấu hình agent ở thanh bên để đăng nhập rồi thử lại.' : String(e.message || e).slice(0, 400));
 
 export async function plan(p) {
   const signal = signalOf(p.id);
@@ -154,7 +154,7 @@ export async function plan(p) {
     p.dna = r.data.dna;
     p.meta = { ...meta(p), genre: r.data.dna.genre, tags: r.data.dna.tags.slice(0, 5), ...p.meta };
     p.usage = r.usage;
-    p.versions = r.data.directions.map((d, i) => ({ id: `v${i + 1}`, ...d, dim: P.dimOf(p.brief, d), status: 'idea', note: 'Chờ bạn duyệt' }));
+    p.versions = r.data.directions.map((d, i) => ({ id: `v${i + 1}`, ...d, ...(i === 0 && { reskin: true }), dim: P.dimOf(p.brief, d), status: 'idea', note: 'Chờ bạn duyệt' }));
     Object.assign(p, { status: 'review', note: '5 ý tưởng đã sẵn sàng, chờ bạn duyệt' });
     await save(p);
   } catch (e) {
@@ -162,6 +162,9 @@ export async function plan(p) {
     await save(p);
   }
 }
+
+/** Agent đang làm dở việc nào không, để không đổi tài khoản giữa chừng. */
+export const inUse = (id) => [...projects.values()].some((p) => (id === 'codex' ? p.versions.some((v) => v.art?.status === 'drawing') : [p, ...p.versions].some((x) => isBusy(x) || x.status === 'thinking')));
 
 /* ---- Duyệt ý tưởng trước khi viết ---- */
 const idea = (p, v) => {

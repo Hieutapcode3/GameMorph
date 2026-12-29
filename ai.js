@@ -6,7 +6,7 @@ import { MODEL } from './config.js';
 const FILE_TOOLS = ['Read', 'Write', 'Edit', 'Glob', 'Grep'];
 
 /** Có key thì Claude Code tính tiền vào key thay vì dùng gói đã đăng nhập, nên bỏ key ra. */
-function agentEnv() {
+export function agentEnv() {
   const env = { ...process.env };
   delete env.ANTHROPIC_API_KEY;
   return env;

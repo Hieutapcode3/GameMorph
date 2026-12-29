@@ -84,7 +84,7 @@ h3+.small{margin-top:2px}.way{display:flex;align-items:center;gap:16px;padding:1
 #qr-out:not(:empty){border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}.copy{display:flex;gap:8px;align-items:center}.copy code{flex:1;font-size:13px;overflow-wrap:anywhere;background:var(--muted);border-radius:var(--r2);padding:8px 10px;user-select:all}
 .note{border:1px solid var(--line);border-radius:var(--r2);background:var(--muted);padding:12px 14px;margin:14px 0;font-size:14px}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px;max-width:460px}.picks figure{margin:0;display:grid;gap:8px}.picks img{width:100%;height:170px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:repeating-conic-gradient(var(--muted) 0 25%,var(--card) 0 50%) 0 0/20px 20px}
-#mix,#qr{width:min(460px,calc(100vw - 24px))}dialog #url{width:100%;margin:6px 0 22px}dialog h2{font-size:18px;margin-bottom:12px}dialog h3{font-size:16px}
+#mix,#qr,#bye{width:min(460px,calc(100vw - 24px))}dialog #url{width:100%;margin:6px 0 22px}dialog h2{font-size:18px;margin-bottom:12px}dialog h3{font-size:16px}
 fieldset{border:0;padding:0;margin:18px 0 0}legend{font-size:14px;font-weight:500;padding:0;margin-bottom:8px}.pick{position:relative;display:inline-flex}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.pick span{display:flex;align-items:center;min-height:var(--h);padding:0 13px;border:1px solid var(--line);border-radius:var(--r2);font-size:14px;font-weight:500;transition:background .15s,border-color .15s,color .15s}.pick:hover span{background:var(--muted)}.pick input:checked+span{background:var(--soft);border-color:var(--hot);color:var(--hot)}.pick input:focus-visible+span{box-shadow:0 0 0 3px var(--ring)}
 .foot{position:sticky;bottom:-24px;z-index:1;background:var(--card);margin:22px -24px -24px;padding:12px 24px 16px;border-top:1px solid var(--line)}.foot .row{justify-content:end;margin-top:8px}
 
@@ -123,6 +123,7 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-size:14px;font-weight:50
 .thought .swatch{display:flex;height:40px}.swatch i{flex:1}.thought dl{display:grid;gap:1px;margin-top:4px}.thought dt{color:var(--dim);margin-top:7px}.thought .end{flex:none;border-top:1px solid var(--line)}.thought>:not(.end){transition:opacity .2s}.thought.off>:not(.end){opacity:.4}.thought textarea{min-height:66px}
 .skill{display:grid;grid-template-columns:1fr 290px;gap:24px;margin-top:20px;align-items:start}#skill-text{height:calc(100dvh - 330px);min-height:320px;font:13.5px/1.65 ui-monospace,Consolas,monospace;padding:16px;display:block}.savebar{margin-top:12px}.savebar input{flex:1 1 220px}#skill-state{margin-top:8px}
 .skill aside{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:16px 18px;max-height:calc(100dvh - 190px);overflow-y:auto;box-shadow:var(--up)}.skill aside h2{font-size:16px}.skill ol{list-style:none;padding:0}.skill li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.skill li:last-child{border:0}
+.agent .body{padding:18px 20px}.agent dl{font-size:14px}.agent dd{overflow-wrap:anywhere}.agent form{display:flex;gap:8px}.agent form input{flex:1}
 label.btn:focus-within{box-shadow:0 0 0 3px var(--ring)}
 #info .past{list-style:none;padding:0;margin-top:14px;display:grid;gap:12px}.past li{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:12px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere;transition:border-color .15s,background .15s}.past .now{border-color:var(--ink)}.past .row{margin-top:8px}.shot{border:0;padding:0;background:none;cursor:pointer;align-self:start}.shot img{width:72px;height:112px;object-fit:cover;border-radius:8px}
 #info h2{font-size:22px;line-height:1.25;margin-bottom:6px}#info h3{font-size:14px;margin:24px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
@@ -174,6 +175,7 @@ label.btn:focus-within{box-shadow:0 0 0 3px var(--ring)}
 <dialog id="mix" aria-labelledby="mt"><form id="mix-form"><h2 id="mt">Lai hai bản</h2><p class="dim">Claude ghép thành một bản mới, hai bản cũ giữ nguyên. Tốn thời gian và hạn mức như viết một bản.</p>
 <label class="field">Lấy cách chơi và điều khiển của<select id="mix-play"></select></label><label class="field">Lấy hình ảnh và vật liệu của<select id="mix-look"></select></label><label class="field">Dặn thêm, không bắt buộc<textarea id="mix-note" maxlength="4000"></textarea></label>
 <p class="err" id="mix-err" role="alert"></p><div class="row" style="justify-content:end;margin-top:14px"><button class="btn quiet" type="button" id="mix-cancel">Hủy</button><button class="btn go">Tạo bản lai</button></div></form></dialog>
+<dialog id="bye" aria-labelledby="bt"><h2 id="bt"></h2><p id="bye-text"></p><div class="row" style="justify-content:end;margin-top:18px"><button class="btn quiet" type="button" id="bye-cancel">Hủy</button><button class="btn go" type="button" id="bye-go">Đăng xuất</button></div></dialog>
 <dialog id="qr" aria-labelledby="qt"><h2 id="qt">Chia sẻ <span id="qr-name"></span></h2>
 <section class="way"><div><h3>Điện thoại cùng Wi-Fi</h3><p class="dim small">Quét mã để chơi. Dùng được tới khi tắt app. Nếu Windows hỏi quyền cho Node.js, chọn cho phép ở mạng riêng.</p></div><button class="btn" type="button" data-way="lan">Tạo mã</button></section>
 <section class="way"><div><h3>Link công khai 30 phút</h3><p class="dim small">Gửi cho người ở xa. Ai có link đều chơi được, máy bạn phải đang mở app. Đi qua Cloudflare.</p></div><button class="btn" type="button" data-way="public">Tạo link</button></section>
@@ -192,6 +194,7 @@ const small=matchMedia('(max-width:780px),(max-height:480px)');
 // Biểu tượng của Lucide (ISC, lucide.dev)
 const ICON={star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>',
   board:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/>',
+  agents:'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
   skill:'<path d="M12 5v16"/><path d="M16 13h2"/><path d="M16 9h2"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/><path d="M6 13h2"/><path d="M6 9h2"/>',
   grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
   list:'<path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>',
@@ -228,7 +231,7 @@ const json=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);retur
 const api=await json('api/projects').catch(()=>null);
 const projects=new Map((api?api.projects:await json('projects.json')).map(p=>[p.id,p]));
 const dir=(p,v)=>(api?`http://${location.hostname}:${api.gamePort}/`:'')+`${p.id}/${v.id}/`;
-const img=(p,v,h=v.current)=>live(v)?`<img src="${dir(p,v)}shot-start.${api?'png?h='+h:'jpg'}" width="390" height="760" alt="" loading="lazy">`:`<i ${v.palette?`style="background:${hex(v.palette[0])}"`:''}></i>`;
+const img=(p,v,h=v.current)=>live(v)?`<img src="${dir(p,v)}shot-start.png${api?'?h='+h:''}" width="390" height="760" alt="" loading="lazy">`:`<i ${v.palette?`style="background:${hex(v.palette[0])}"`:''}></i>`;
 const post=async(u,b={})=>{const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||'Không lưu được');return r.status===204||r.status===202?null:r.json()};
 
 /* ---- Lưu giai đoạn, yêu thích, bản được chọn, lượt chơi: app ghi qua API, claude.ai ghi vào db của trang ---- */
@@ -263,7 +266,7 @@ const page=()=>location.hash.slice(1)||'home';
 const at=()=>{const [,id,n]=/^#(.+?)(?:-(\d+))?$/.exec(location.hash)||[];return projects.has(id)?{p:projects.get(id),n:n?+n-1:-1}:{}};
 function navbar(){
   const fav=filterProjects(all(),{favorite:true}).length,here=at().p?'home':page();
-  $('links').innerHTML=[['home','Dự án',filterProjects(all()).length,'grid'],['favorites','Yêu thích',fav,'star'],['board','Bảng giai đoạn','','board'],...(api?[['skill','Skill','','skill']]:[])].map(([h,t,n,k])=>`<a href="#${h}" title="${t}" ${h===here?'aria-current="page"':''}>${ic(k)}<span>${t}</span>${n===''?'':`<small>${n}</small>`}</a>`).join('');
+  $('links').innerHTML=[['home','Dự án',filterProjects(all()).length,'grid'],['favorites','Yêu thích',fav,'star'],['board','Bảng giai đoạn','','board'],...(api?[['skill','Skill','','skill'],['agents','Cấu hình agent','','agents']]:[])].map(([h,t,n,k])=>`<a href="#${h}" title="${t}" ${h===here?'aria-current="page"':''}>${ic(k)}<span>${t}</span>${n===''?'':`<small>${n}</small>`}</a>`).join('');
   const {p,n}=at(),rest=filterProjects(all()).filter(x=>x!==p).slice(0,6);
   $('crumb').innerHTML=p?`<a href="#home">Dự án</a>${ic('right')}<span>${esc(p.title)}</span>${stageChip(p)}${work(p)}`:'';
   $('tree').innerHTML=(p&&p.status!=='review'&&p.versions.length?`<h2>${esc(p.title)}</h2>${vers(p,n)}`:'')+(rest.length?`<h2>${p?'Dự án khác':'Mở nhanh'}</h2>${rest.map(x=>`<a class="ver" href="#${x.id}" title="${esc(x.title)}">${x.versions[0]?img(x,x.versions[0]):'<i></i>'}<span><b>${esc(x.title)}</b><span>${ready(x)} bản</span></span></a>`).join('')}`:'');
@@ -330,6 +333,46 @@ main.addEventListener('submit',async e=>{
   try{const s=await post('api/skill',{text:skill.draft,note:skill.note,base:skill.n});skill={...s,draft:s.text,note:''};if($('skill-form')){drawSkill();skillState(`Đã lưu bản ${s.n}. Lượt làm game tiếp theo sẽ dùng bản này.`)}}catch(x){go.disabled=false;say(x.message)}
 });
 
+/* ---- Cấu hình agent: CLI trên máy và tài khoản đang dùng ---- */
+const AGENT={claude:{name:'Claude',job:'Lên ý tưởng, viết và sửa game',gone:'Claude CLI, Claude Code trong Terminal và app này đều mất đăng nhập trên máy này. App không viết game được cho tới khi đăng nhập lại.'},
+  codex:{name:'Codex',job:'Vẽ hình cho game',gone:'Codex trong Terminal và app này đều mất đăng nhập trên máy này. App không vẽ hình được cho tới khi đăng nhập lại.'}};
+let agentSeen='',agentTimer;
+async function agentsPage(){
+  agentSeen='';main.innerHTML=`<div class="head"><div><h1>Cấu hình agent</h1><p class="dim">App dùng Claude và Codex đã đăng nhập trên máy này.</p></div><button class="btn" data-agent-check>${ic('swap')}Kiểm tra lại</button></div><div class="ideas" id="agents" style="margin-top:20px"><p class="row" role="status"><span class="spin"></span>Đang kiểm tra máy</p></div>`;
+  await pollAgents(true);
+}
+/** Hỏi lại tới khi việc cài hoặc đăng nhập xong. Chỉ vẽ lại khi có gì đổi để không mất mã đang gõ. */
+async function pollAgents(fresh){
+  clearTimeout(agentTimer);let s;
+  try{s=await json('api/agents'+(fresh?'?fresh=1':''))}catch{if($('agents')){agentSeen='';$('agents').innerHTML='<p class="err">Không kiểm tra được. Hãy đóng app rồi chạy lại start.bat.</p>'}return}
+  const box=$('agents');if(!box)return;const sig=JSON.stringify(s);
+  if(sig!==agentSeen){agentSeen=sig;box.innerHTML=Object.keys(AGENT).map(id=>agentCard(id,s[id])).join('')}
+  clearTimeout(agentTimer);if(Object.values(s).some(a=>a.job))agentTimer=setTimeout(pollAgents,1500);
+}
+function agentCard(id,a){
+  const A=AGENT[id],me=a.account,b=(k,t,c='')=>`<button class="btn ${c}" data-agent="${id}" data-act="${k}">${t}</button>`,has=a.version||id==='claude';
+  const chip=me?'<span class="chip">Đã đăng nhập</span>':a.unknown?'<span class="chip wait">Không rõ</span>':has?'<span class="chip wait">Chưa đăng nhập</span>':'<span class="chip bad">Chưa cài</span>';
+  const foot=a.job==='login'?`<p class="row" role="status"><span class="spin"></span>Đang chờ bạn đăng nhập trong trình duyệt</p>
+      ${a.url?`<p class="small">Trình duyệt tự vào tài khoản cũ, hoặc không mở? <a href="${web(a.url)}" target="_blank" rel="noreferrer"><u>Mở trang đăng nhập</u></a>, hoặc chép link sang cửa sổ ẩn danh để chọn tài khoản khác.</p><div class="row"><button class="btn" data-agent-copy="${esc(a.url)}">${ic('copy')}Chép link</button>${b('cancel','Hủy','quiet')}</div>${id==='claude'?'<form data-agent-code><input required maxlength="2000" autocomplete="off" aria-label="Mã từ trang đăng nhập" placeholder="Dán mã nếu trang đưa cho bạn"><button class="btn">Gửi mã</button></form>':''}`:`<div class="row">${b('cancel','Hủy','quiet')}</div>`}`
+    :a.job?`<p class="row" role="status"><span class="spin"></span>${a.job==='install'?'Đang tải và cài, có thể mất vài phút':'Đang đăng xuất'}</p>`
+    :`<div class="row">${a.version?'':b('install',`${ic('down')}Cài ${A.name} CLI`,'go')}${me?b('login',`${ic('swap')}Chuyển tài khoản`)+b('logout','Đăng xuất','quiet'):has?b('login','Đăng nhập',a.version?'go':''):''}</div>`;
+  return `<article class="idea thought agent"><div class="body"><div class="row between"><h2>${A.name}</h2>${chip}</div><p class="dim">${A.job}</p>
+    <dl>${me?`<dt>Tài khoản</dt><dd><b>${esc(me.name)}</b></dd>${me.plan?`<dt>Gói</dt><dd>${esc(me.plan[0].toUpperCase()+me.plan.slice(1))}</dd>`:''}${me.org?`<dt>Tổ chức</dt><dd>${esc(me.org)}</dd>`:''}`:''}
+    <dt>${A.name} CLI trên máy</dt><dd>${a.version?`Đã cài, bản ${esc(a.version)}`:id==='claude'?'Chưa cài. App vẫn viết game được bằng bản đi kèm.':'Chưa cài'}</dd></dl>
+    ${a.unknown?`<p class="err small">${esc(a.unknown)}</p>`:''}${a.error?`<p class="err small" role="alert">${esc(a.error)}</p>`:''}</div><div class="body end">${foot}</div></article>`;
+}
+const agentAct=async(id,k,body)=>{try{await post(`api/agents/${id}/${k}`,body)}catch(x){say(x.message)}await pollAgents()};
+main.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if('agentCheck' in D)return agentsPage();
+  if(D.agentCopy){try{await navigator.clipboard.writeText(D.agentCopy);b.innerHTML=ic('copy')+'Đã chép'}catch{say('Trình duyệt không cho chép')}return}
+  if(!D.agent)return;
+  if(D.act==='logout'){const A=AGENT[D.agent];$('bt').textContent=`Đăng xuất ${A.name}?`;$('bye-text').textContent=A.gone;$('bye-go').onclick=()=>{$('bye').close();agentAct(D.agent,'logout')};return $('bye').showModal()}
+  b.disabled=true;await agentAct(D.agent,D.act);if(b.isConnected)b.disabled=false;
+});
+main.addEventListener('submit',e=>{if(!e.target.matches('[data-agent-code]'))return;e.preventDefault();agentAct('claude','code',{code:e.target.querySelector('input').value})});
+$('bye-cancel').onclick=()=>$('bye').close();
+
 /* ---- Trang dự án ---- */
 let shown='',tab='info',peek=null; // peek: mốc cũ đang xem thử
 function project(p,n){
@@ -347,7 +390,7 @@ function project(p,n){
     $('ratio').onchange=e=>$('phone').style.setProperty('--r',e.target.value);
   }
   $('side').innerHTML=`<h1>${esc(p.title)}</h1><div class="row">${stageChip(p)}${work(p)}</div>${vers(p,n)}`;
-  $('stage').style.setProperty('--shot',live(v)?`url("${dir(p,v)}shot-start.${api?'png?h='+h:'jpg'}")`:'');
+  $('stage').style.setProperty('--shot',live(v)?`url("${dir(p,v)}shot-start.png${api?'?h='+h:''}")`:'');
   side(p,v,d,m);
   if(v)$('bar').innerHTML=`<a href="#${p.id}">${ic('back')}Quay lại</a><b>${esc(v.title)}</b>${api&&live(v)?`<button class="btn" data-sheet>${ic('chat')}Chat</button>`:''}<a href="#${p.id}-${(i+1)%p.versions.length+1}">Bản sau${ic('next')}</a>`;
   // Chỉ nạp lại khung khi đổi bản hoặc đổi trạng thái, để cập nhật tiến độ không ngắt ván đang chơi
@@ -415,7 +458,7 @@ function artist(p,v){
   return `${a?.status==='error'?`<p class="err" style="margin-bottom:14px">${esc(a.note)}</p>`:''}${a?.picks?.length?`<p>${v.status==='editing'?'Đang đưa hình vào game, xem tiến độ ở tab Chat.':'Chọn một hình. Claude đưa vào game rồi chơi thử, tốn khoảng một tin nhắn chat.'}</p><div class="picks">${a.picks.map((x,i)=>`<figure><img src="${dir(p,v)}art/${esc(x.file)}" alt="Hình ${i+1}: ${esc(a.text)}"><button class="btn go" data-useart="${esc(x.file)}" ${v.status==='editing'?'disabled':''}>Dùng hình ${i+1}</button></figure>`).join('')}</div><h3>Vẽ hình khác</h3>`:''}
   <form id="art-form"><div class="row" role="radiogroup" aria-label="Loại hình">${[['sprite','Nhân vật, đồ vật'],['scene','Ảnh nền']].map(([x,t])=>`<label class="pick"><input type="radio" name="kind" value="${x}" ${w.kind===x?'checked':''}><span>${t}</span></label>`).join('')}</div>
   <label class="field">Vẽ gì<textarea id="art-text" maxlength="4000" required placeholder="Ví dụ: thay bình bóng tối bằng con quái lông xù màu tím, mắt to, trông buồn cười">${esc(w.text)}</textarea></label>
-  <div class="note"><b>Trước khi vẽ</b><p class="small">Mỗi lần vẽ 2 hình, tính vào hạn mức gói ChatGPT của bạn qua Codex và tốn nhiều hơn một tin nhắn thường. App không dùng API key. Máy cần có Codex đã đăng nhập.</p></div>
+  <div class="note"><b>Trước khi vẽ</b><p class="small">Mỗi lần vẽ 2 hình, tính vào hạn mức gói ChatGPT của bạn qua Codex và tốn nhiều hơn một tin nhắn thường. App không dùng API key. Máy cần có Codex đã đăng nhập, xem ở <a href="#agents"><u>Cấu hình agent</u></a>.</p></div>
   <button class="btn go">${ic('image')}Đồng ý, vẽ 2 hình</button></form>`;
 }
 main.addEventListener('input',e=>{const f=e.target.closest('#art-form');if(!f)return;const [,id,v]=$('info').dataset.id.split('/');wish[id+v]={text:$('art-text').value,kind:new FormData(f).get('kind')}});
@@ -465,7 +508,7 @@ const sizer=new ResizeObserver(fit);
 /* ---- Điều hướng và sự kiện ---- */
 function show(){
   navbar();const {p,n}=at();if(p)return project(p,n);
-  document.body.classList.remove('playing');shown='';page()==='board'?board():page()==='skill'&&api?skillPage():listing();
+  document.body.classList.remove('playing');shown='';page()==='board'?board():page()==='skill'&&api?skillPage():page()==='agents'&&api?agentsPage():listing();
 }
 /** Dữ liệu đổi: vẽ lại phần cần, giữ nguyên ô lọc và ván đang chơi. */
 function refresh(){navbar();const {p,n}=at();if(p)project(p,n);else if(page()==='board')board();else results()}

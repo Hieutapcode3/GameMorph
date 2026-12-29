@@ -37,16 +37,25 @@ Phần 1, dna: lối chơi của game tham khảo.
 - genre: thể loại sát nhất trong danh sách cho sẵn. tags: 3 đến 5 thẻ ngắn 1 đến 3 chữ, viết thường, để lọc dự án.
 - unsure: những điều trang này không cho biết chắc.
 
-${wishes(brief)}Phần 2, directions: đúng 5 hướng game web, cùng giữ key của game gốc nhưng nhìn và cầm phải khác hẳn nhau.
+${wishes(brief)}Phần 2, directions: đúng 5 hướng game web, cùng giữ key của game gốc.
+Hướng đầu tiên là bản reskin:
+${reskinRules}
+Bốn hướng còn lại phải nhìn và cầm khác hẳn nhau, và khác hẳn bản reskin.
 ${ideaRules}`;
 
-const ideaRules = `- material (vật liệu của thế giới game) và visual (ánh sáng, phong cách) không được trùng nhau giữa 5 hướng. Vật liệu phải đổi cả cách vỡ, cách nảy và tiếng kêu.
+/** Một trong 5 bản chỉ thay áo cho game gốc. pipeline.js đánh dấu bản đó bằng v.reskin. */
+const reskinRules = `- Giữ y hệt game gốc: luật chơi, điều khiển, góc camera, nhịp chơi, cách thắng thua và tính điểm. control, short, howTo tả đúng cách điều khiển của game gốc, kể cả khi người tạo muốn kiểu điều khiển khác hoặc mức thay đổi lớn: hai mong muốn đó dành cho các hướng còn lại.
+- Chỉ đổi visual và art: thế giới, nhân vật, vật liệu, màu, hiệu ứng, âm thanh. Vật liệu mới chỉ đổi hình và tiếng, không đổi cách vật chuyển động hay va chạm.
+- twist: ghi rõ bản này giữ nguyên lối chơi gốc và lớp áo mới là gì. Không thêm luật mới.
+- levels: màn tự thiết kế, dùng đúng các loại thử thách của game gốc.`;
+
+const ideaRules = `- material (vật liệu của thế giới game) và visual (ánh sáng, phong cách) không được trùng nhau giữa 5 hướng. Trừ bản reskin, vật liệu phải đổi cả cách vỡ, cách nảy và tiếng kêu.
 - dim: 2D hoặc 3D. Nếu người tạo muốn có cả hai thì mỗi loại ít nhất 2 bản.
-- control: mỗi hướng một kiểu điều khiển khác nhau, miễn là hợp với luật chơi. Nếu game gốc không cho phép đủ 5 kiểu thì dùng hết các kiểu hợp lý trước rồi mới lặp lại. Mọi kiểu đều phải chơi được bằng một ngón tay hoặc chuột, trên màn hình dọc 390x760. Không dùng cảm biến nghiêng.
+- control: trừ bản reskin, mỗi hướng một kiểu điều khiển khác nhau và khác game gốc, miễn là hợp với luật chơi. Nếu game gốc không cho phép đủ 5 kiểu thì dùng hết các kiểu hợp lý trước rồi mới lặp lại. Mọi kiểu đều phải chơi được bằng một ngón tay hoặc chuột, trên màn hình dọc 390x760. Không dùng cảm biến nghiêng.
 - short: tên kiểu điều khiển trong 2 đến 4 chữ, ví dụ "Kéo ná".
 - howTo: một câu dạy cách chơi.
 - palette: 5 mã màu hex, theo thứ tự nền, phụ, vật chính, nhấn, chữ.
-- levels: 6 màn, mỗi màn một câu, màn đầu gần như không thể thua, mỗi màn thêm một ý mới.
+- levels: 6 màn, mỗi màn một câu, màn đầu gần như không thể thua, mỗi màn thêm một ý mới (bản reskin: ý lấy từ game gốc).
 - title: tên riêng, không dùng tên hay nhân vật của game gốc.
 Không chép nhân vật, logo, màn chơi hay hình ảnh của game gốc. Tránh mô tả máu me: mục tiêu là đồ vật, đồ chơi hoặc sinh vật tưởng tượng.`;
 
@@ -55,8 +64,13 @@ Luật: ${dna.rules.join(' ')}
 
 ${wishes(brief)}Trong 5 hướng game web đã đề xuất, designer muốn thay hướng này bằng một ý tưởng khác:
 "${d.title}": ${d.pitch} Vật liệu: ${d.material} Hình ảnh: ${d.visual} Điều khiển: ${d.control}
-${text ? `Designer nói: <<${text}>>\nLàm đúng ý designer. Chỗ designer không nhắc tới mà đang hợp thì được giữ.` : 'Hãy nghĩ một hướng khác hẳn.'}
-
+${text ? `Designer nói: <<${text}>>\nLàm đúng ý designer. Chỗ designer không nhắc tới mà đang hợp thì được giữ.` : d.reskin ? 'Hãy nghĩ một lớp áo khác hẳn.' : 'Hãy nghĩ một hướng khác hẳn.'}
+${d.reskin ? `
+Hướng này là bản reskin, ý tưởng mới vẫn phải là bản reskin:
+${reskinRules}
+Điều khiển của game gốc: ${dna.control}
+Camera: ${dna.camera} Nhịp: ${dna.pace}
+` : ''}
 Các hướng khác đang giữ, không được trùng vật liệu, hình ảnh hay điều khiển với chúng, trừ khi designer yêu cầu:
 ${others.map((o) => `- ${o.title} (${o.dim}): ${o.material} ${o.visual} Điều khiển: ${o.short}`).join('\n')}
 
@@ -107,7 +121,14 @@ Key lấy từ game tham khảo: ${dna.key}
 Luật gốc: ${dna.rules.join(' ')}
 Thắng thua: ${dna.winLose}
 
-${wishes(brief && { dim: brief.dim, mood: brief.mood, change: brief.change, note: brief.note })}Hướng của bản này, phải giữ đúng:
+${wishes(brief && { dim: brief.dim, mood: brief.mood, change: d.reskin ? undefined : brief.change, note: brief.note })}${d.reskin ? `Đây là bản reskin, lối chơi phải giống hệt game gốc:
+${reskinRules}
+Điều khiển gốc: ${dna.control}
+Camera gốc: ${dna.camera}
+Nhịp gốc: ${dna.pace}
+Chưa chắc về game gốc, tự chọn cách hợp lý nhất: ${dna.unsure.join(' ')}
+
+` : ''}Hướng của bản này, phải giữ đúng:
 - Dạng hình: ${d.dim === '3D' ? '3D thật, dựng bằng Three.js trong lib, có ánh sáng, bóng đổ và phối cảnh rõ, giữ mượt trên điện thoại tầm trung' : d.dim === '2D' ? '2D, vẽ bằng canvas, không dùng Three.js' : 'tự chọn theo phần Hình ảnh'}
 - Ý tưởng: ${d.pitch}
 - Vật liệu: ${d.material}
